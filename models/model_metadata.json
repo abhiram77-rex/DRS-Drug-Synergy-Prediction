@@ -1,0 +1,10 @@
+{
+    "model_type": "XGBRegressor (Symmetric Pair Augmentation + Test-Time Symmetry Averaging)",
+    "training_samples_augmented": 516,
+    "test_samples": 65,
+    "num_features": 24656,
+    "test_r2_score": 0.8308,
+    "test_mse": 78.629,
+    "baseline_r2_score": 0.7211,
+    "baseline_mse": 129.6137
+}
