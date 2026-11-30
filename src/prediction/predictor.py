@@ -153,6 +153,9 @@ def _drug_values(name: str, source_cols: List[str]) -> np.ndarray:
 
 def build_pair_vectors(drug1: str, drug2: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Forward [drug1 | drug2] and reverse [drug2 | drug1] single-row DataFrames."""
+    if _resolve_drug(drug1) == _resolve_drug(drug2):
+        raise ValueError("Please choose two different drugs.")
+    
     is_drug1, source_cols, _ = feature_layout()
     v1 = _drug_values(drug1, source_cols)
     v2 = _drug_values(drug2, source_cols)

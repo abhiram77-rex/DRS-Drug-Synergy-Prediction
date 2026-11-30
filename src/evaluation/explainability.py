@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import List, NamedTuple
 
 import numpy as np
+import pandas as pd
 import shap
 
 # Make "src.*" importable whether this runs from the repo root, from src/,
@@ -95,6 +96,36 @@ def explain_synergy(drug1: str, drug2: str) -> SynergyExplanation:
         feature_vector=fwd_df.to_numpy(dtype=np.float32).reshape(-1),
         feature_names=load_feature_names(),
     )
+
+
+def get_top_features(drug1: str, drug2: str, n: int = 10) -> pd.DataFrame:
+    """
+    The n features with the largest |SHAP| for a drug pair, as a table ready
+    for st.dataframe / charts. Columns:
+        rank, feature, drug ("Drug 1"/"Drug 2"), drug_name, gene_id,
+        shap_value (positive raises the predicted score, negative lowers it),
+        feature_value
+    """
+    if not isinstance(n, int) or n < 1:
+        raise ValueError("n must be a positive whole number.")
+
+    _, shap_vals, feature_vals, names = explain_synergy(drug1, drug2)
+    top = np.argsort(np.abs(shap_vals))[::-1][:n]
+
+    rows = []
+    for rank, i in enumerate(top, start=1):
+        prefix, gene_id = names[i].split("_", 1)   # "Drug1_821" -> "Drug1", "821"
+        is_first = prefix == "Drug1"
+        rows.append({
+            "rank": rank,
+            "feature": names[i],
+            "drug": "Drug 1" if is_first else "Drug 2",
+            "drug_name": drug1 if is_first else drug2,
+            "gene_id": gene_id,
+            "shap_value": float(shap_vals[i]),
+            "feature_value": float(feature_vals[i]),
+        })
+    return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":
