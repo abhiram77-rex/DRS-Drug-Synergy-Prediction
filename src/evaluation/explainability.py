@@ -15,6 +15,7 @@ forward array, so the two can be averaged element-wise.
 
 from __future__ import annotations
 
+
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -36,7 +37,7 @@ from src.prediction.predictor import (  # noqa: E402
     load_feature_names,
     load_model,
 )
-
+from src.explainability.biological_mapping import append_biological_context
 
 class SynergyExplanation(NamedTuple):
     """Unpacks like a tuple: base, shap_vals, features, names = explain_synergy(...)"""
@@ -125,8 +126,9 @@ def get_top_features(drug1: str, drug2: str, n: int = 10) -> pd.DataFrame:
             "shap_value": float(shap_vals[i]),
             "feature_value": float(feature_vals[i]),
         })
-    return pd.DataFrame(rows)
-
+    final_df = pd.DataFrame(rows)
+    final_df = append_biological_context(final_df)
+    return final_df
 
 if __name__ == "__main__":
     # Quick smoke test:  python src/evaluation/explainability.py
@@ -145,7 +147,5 @@ if __name__ == "__main__":
     assert abs((base + vals.sum()) - pred) < 1e-3, "SHAP additivity check failed!"
     print("Additivity check passed.\n")
 
-    top = np.argsort(np.abs(vals))[::-1][:10]
-    print("Top 10 features by |SHAP|:")
-    for i in top:
-        print(f"  {names[i]:<40} {vals[i]:+.4f}")
+    print("Top 10 features with Biological Mapping:")
+    print(get_top_features(a, b, n=10).to_string())
