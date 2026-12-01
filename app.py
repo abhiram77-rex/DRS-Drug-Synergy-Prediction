@@ -14,13 +14,14 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# 2. MINIMALIST SCIENTIFIC STYLING
+# 2. MINIMALIST SCIENTIFIC STYLING (Forced Light Mode & High Contrast)
 # ==============================================================================
 st.markdown(
     """
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 
+        /* Global Canvas & Typography */
         html, body, [class*="css"], .stApp {
             background-color: #FFFFFF !important;
             color: #0F172A !important;
@@ -34,6 +35,8 @@ st.markdown(
             padding-right: 4rem !important;
             max-width: 1320px !important;
         }
+
+        /* Header & Banners */
         .eyebrow {
             font-size: 0.75rem;
             font-weight: 500;
@@ -64,17 +67,64 @@ st.markdown(
             color: #334155;
             margin-bottom: 2rem;
         }
+
+        /* Inline Code Pills */
+        code {
+            background-color: #F1F5F9 !important;
+            color: #0F172A !important;
+            border: 1px solid #CBD5E1;
+            border-radius: 5px;
+            padding: 2px 6px;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* Searchable Dropdowns (Forced Pure White) */
         .stSelectbox label p {
             color: #334155 !important;
             font-weight: 500 !important;
             font-size: 0.85rem !important;
         }
+        div[data-baseweb="select"] > div {
+            background-color: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 8px !important;
+            min-height: 42px;
+        }
+        div[data-baseweb="select"] > div:hover {
+            border-color: #94A3B8 !important;
+        }
+        div[data-baseweb="select"] span,
+        div[data-baseweb="select"] div,
+        div[data-baseweb="select"] input {
+            color: #0F172A !important;
+            font-weight: 400 !important;
+        }
+        div[data-baseweb="select"] svg {
+            fill: #475569 !important;
+        }
+
+        /* Dropdown Menu List */
+        ul[data-baseweb="menu"] {
+            background-color: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+        ul[data-baseweb="menu"] li {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+        }
+        ul[data-baseweb="menu"] li:hover {
+            background-color: #F1F5F9 !important;
+        }
+
+        /* Primary Button (Predict) */
         .stButton > button {
             background-color: #0F172A !important;
             color: #FFFFFF !important;
             border: none !important;
             border-radius: 8px !important;
             font-weight: 500 !important;
+            min-height: 42px;
             padding: 0.55rem 1.25rem !important;
         }
         .stButton > button p {
@@ -83,6 +133,48 @@ st.markdown(
         .stButton > button:hover {
             background-color: #1E293B !important;
         }
+
+        /* Secondary Download Button */
+        div.stDownloadButton > button {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 8px !important;
+            font-weight: 500 !important;
+            padding: 0.5rem 1.15rem !important;
+        }
+        div.stDownloadButton > button p {
+            color: #0F172A !important;
+        }
+        div.stDownloadButton > button:hover {
+            background-color: #F8FAFC !important;
+            border-color: #94A3B8 !important;
+        }
+
+        /* Alert / Info / Warning Boxes */
+        div[data-testid="stAlert"] {
+            background-color: #F0FDFA !important;
+            border: 1px solid #99F6E4 !important;
+            border-radius: 8px !important;
+            color: #0F172A !important;
+        }
+        div[data-testid="stAlert"] p {
+            color: #0F172A !important;
+        }
+
+        /* Tabs */
+        button[data-baseweb="tab"] p {
+            color: #64748B !important;
+            font-weight: 500 !important;
+        }
+        button[data-baseweb="tab"][aria-selected="true"] p {
+            color: #0F172A !important;
+        }
+        div[data-baseweb="tab-highlight"] {
+            background-color: #0D9488 !important;
+        }
+
+        /* Placeholder Result Cards */
         .placeholder-card {
             background-color: #F8FAFC;
             border: 1px dashed #CBD5E1;
@@ -163,7 +255,7 @@ SAMPLE_CELL_LINES = [
 # ==============================================================================
 st.subheader("Select Combination & Cell Line")
 
-col1, col2, col3, col4 = st.columns([1.5, 1.5, 1.6, 1.0], gap="medium")
+col1, col2, col3, col4 = st.columns([1.3, 1.3, 1.9, 0.9], gap="medium", vertical_alignment="bottom")
 
 with col1:
     drug_1 = st.selectbox(
@@ -190,8 +282,7 @@ with col3:
     )
 
 with col4:
-    st.markdown("<div style='height: 1.75rem;'></div>", unsafe_allow_html=True)
-    predict_clicked = st.button("Predict", use_container_width=True)
+    predict_clicked = st.button("Predict", width="stretch")
 
 if predict_clicked:
     if not drug_1 or not drug_2 or not cell_line:
@@ -284,7 +375,7 @@ else:
             "Contribution Direction": ["Positive (+ Synergy) / Negative (-)", "Pending", "Pending"],
             "SHAP Value": ["—", "—", "—"],
         })
-        st.dataframe(placeholder_genes, use_container_width=True, hide_index=True)
+        st.dataframe(placeholder_genes, width="stretch", hide_index=True)
 
     # --- TAB 3: BIOLOGICAL PATHWAY INTERPRETATION ---
     with tab_pathways:
@@ -300,7 +391,7 @@ else:
             "Adjusted p-value": ["—", "—"],
             "Key Overlapping Genes": ["Awaiting enrichment output", "Awaiting enrichment output"],
         })
-        st.dataframe(placeholder_pathways, use_container_width=True, hide_index=True)
+        st.dataframe(placeholder_pathways, width="stretch", hide_index=True)
 
         st.markdown(
             "**Scientific Limitations:** Pathway enrichment reflects transcriptional signatures from in vitro "
@@ -335,11 +426,11 @@ st.markdown("<div style='height: 1.5rem;'></div>", unsafe_allow_html=True)
 with st.expander("Model & Dataset Information"):
     st.markdown(
         """
-        - **Primary Methodology:** Signature-based gene expression modeling for anticancer drug combination synergy prediction (2025 oncology reference framework).
-        - **Training & Feature Datasets:**
-          - **GDSC:** Individual anticancer drug sensitivity and response profiles.
-          - **DrugComb:** Observed combinatorial drug synergy measurements.
-          - **LINCS:** Drug perturbation-induced gene-expression signatures.
-        - **Planned Pipeline Integrations:** `src/prediction` (model inference) and `src/evaluation` (SHAP feature attribution & pathway enrichment).
+- **Primary Methodology:** Signature-based gene expression modeling for anticancer drug combination synergy prediction (2025 oncology reference framework).
+- **Training & Feature Datasets:**
+  - **GDSC:** Individual anticancer drug sensitivity and response profiles.
+  - **DrugComb:** Observed combinatorial drug synergy measurements.
+  - **LINCS:** Drug perturbation-induced gene-expression signatures.
+- **Planned Pipeline Integrations:** `src/prediction` (model inference) and `src/evaluation` (SHAP feature attribution & pathway enrichment).
         """
     )
