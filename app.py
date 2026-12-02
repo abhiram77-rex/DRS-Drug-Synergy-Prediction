@@ -592,6 +592,38 @@ st.markdown(
 # ==============================================================================
 # 5. INTERACTIVE COMBINATION INPUT BAR & BENCHMARK PRESETS
 # ==============================================================================
+ # --- NEW FILE UPLOAD CODE ---
+st.markdown("### 🔬 Test Custom Drug Signatures")
+st.info("Upload a CSV containing a custom drug name and its 12,328 LINCS L1000 gene expression values.")
+uploaded_file = st.file_uploader("Upload Custom Drug CSV", type=["csv"])
+
+if uploaded_file is not None:
+    try:
+        user_df = pd.read_csv(uploaded_file)
+        
+        # Read backend dataset and append the custom drug so predict_synergy() can find it
+        existing_df = pd.read_csv("data/processed/drs_features.csv")
+        
+        if "DRUG_NAME_LOWER" in user_df.columns:
+            new_drugs = user_df[~user_df["DRUG_NAME_LOWER"].isin(existing_df["DRUG_NAME_LOWER"])]
+            if not new_drugs.empty:
+                # NEW: Force exact column alignment so XGBoost reads the correct genes
+                try:
+                    new_drugs = new_drugs[existing_df.columns]
+                except KeyError:
+                    st.error("Upload failed: The uploaded CSV is missing required gene columns.")
+                    st.stop()
+                
+                new_drugs.to_csv("data/processed/drs_features.csv", mode="a", header=False, index=False)
+                load_drug_catalog.clear() # Force Streamlit to re-fetch the updated catalog
+                st.success(f"Successfully injected {len(new_drugs)} custom drugs! Select them below.")
+        else:
+            st.error("Uploaded CSV must contain a 'DRUG_NAME_LOWER' column.")
+            
+    except Exception as e:
+        st.error(f"Error processing custom dataset: {e}")
+# --- END NEW FILE UPLOAD CODE ---
+
 try:
     available_drugs = load_drug_catalog()
 except Exception as exc:
