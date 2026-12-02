@@ -616,7 +616,11 @@ if uploaded_file is not None:
                 
                 new_drugs.to_csv("data/processed/drs_features.csv", mode="a", header=False, index=False)
                 load_drug_catalog.clear() # Force Streamlit to re-fetch the updated catalog
+                # NEW: Show success message briefly, then force the UI to refresh the dropdowns
                 st.success(f"Successfully injected {len(new_drugs)} custom drugs! Select them below.")
+                import time
+                time.sleep(1.5) 
+                st.rerun()
         else:
             st.error("Uploaded CSV must contain a 'DRUG_NAME_LOWER' column.")
             
