@@ -595,6 +595,12 @@ st.markdown(
  # --- NEW FILE UPLOAD CODE ---
 st.markdown("### 🔬 Test Custom Drug Signatures")
 st.info("Upload a CSV containing a custom drug name and its 12,328 LINCS L1000 gene expression values.")
+
+# NEW: Check memory for a successful upload and draw the green banner, then clear it
+if "upload_success" in st.session_state:
+    st.success(f"Successfully injected {st.session_state['upload_success']} custom drugs! Select them below.")
+    del st.session_state["upload_success"]
+
 uploaded_file = st.file_uploader("Upload Custom Drug CSV", type=["csv"])
 
 if uploaded_file is not None:
@@ -616,10 +622,8 @@ if uploaded_file is not None:
                 
                 new_drugs.to_csv("data/processed/drs_features.csv", mode="a", header=False, index=False)
                 load_drug_catalog.clear() # Force Streamlit to re-fetch the updated catalog
-                # NEW: Show success message briefly, then force the UI to refresh the dropdowns
-                st.success(f"Successfully injected {len(new_drugs)} custom drugs! Select them below.")
-                import time
-                time.sleep(1.5) 
+                # NEW: Save success state to memory and instantly rerun to update dropdowns
+                st.session_state["upload_success"] = len(new_drugs)
                 st.rerun()
         else:
             st.error("Uploaded CSV must contain a 'DRUG_NAME_LOWER' column.")
