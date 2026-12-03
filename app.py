@@ -251,6 +251,41 @@ st.markdown(
         button[data-baseweb="tab"][aria-selected="true"] p { color: #0052CC !important; font-weight: 700 !important; }
         button[data-baseweb="tab"][aria-selected="true"] { border-bottom: 2px solid #0066FF !important; }
         div[data-baseweb="tab-highlight"] { background-color: #0066FF !important; }
+        div[data-testid="stAlert"],
+    div[data-testid="stAlert"] > div {
+        background-color: #E6F0FF !important;
+        border-color: #0066FF !important;
+        color: #003D99 !important;
+    }
+    div[data-testid="stAlert"] p,
+    div[data-testid="stAlert"] span,
+    div[data-testid="stAlert"] div {
+        color: #003D99 !important;
+    }
+
+    section[data-testid="stFileUploaderDropzone"],
+    div[data-testid="stFileUploadDropzone"] {
+        background-color: #FFFFFF !important;
+        border: 1.5px dashed #94A3B8 !important;
+        color: #1C1E21 !important;
+    }
+    section[data-testid="stFileUploaderDropzone"] *,
+    div[data-testid="stFileUploadDropzone"] * {
+        color: #1C1E21 !important;
+    }
+    section[data-testid="stFileUploaderDropzone"] button {
+        background-color: #FFFFFF !important;
+        color: #1C1E21 !important;
+        border: 1px solid #CBD5E1 !important;
+    }
+
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="select"] > div > div,
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input {
+        background-color: #FFFFFF !important;
+        color: #1C1E21 !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
