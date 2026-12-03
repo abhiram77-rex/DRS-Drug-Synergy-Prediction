@@ -332,23 +332,24 @@ st.markdown(
         color: #FFFFFF !important;
     }
     
-    /* Completely override Streamlit's nested dark backgrounds for the file pill */
-    [data-testid="stUploadedFile"] {
-        background-color: #F8FAFC !important;
-        border: 1px solid #CBD5E1 !important;
-        border-radius: 6px !important;
-    }
-    [data-testid="stUploadedFile"] * {
-        background-color: transparent !important;
-        color: #1C1E21 !important;
-    }
-    [data-testid="stUploadedFile"] svg {
-        fill: #1C1E21 !important;
-    }
+    /* NUCLEAR OPTION: Maximum Specificity for Uploaded File Pill */
+        body [data-testid="stFileUploadDropzone"] [data-testid="stUploadedFile"] > div,
+        body [data-testid="stFileUploaderDropzone"] [data-testid="stUploadedFile"] > div {
+            background-color: #F8FAFC !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+        
+        body [data-testid="stFileUploadDropzone"] [data-testid="stUploadedFile"] *,
+        body [data-testid="stFileUploaderDropzone"] [data-testid="stUploadedFile"] * {
+            color: #1C1E21 !important;
+            fill: #1C1E21 !important;
+            background-color: transparent !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
 
 # ==============================================================================
 # 3. HELPER UTILITIES (Backend Execution, Normalization & Visualization)
