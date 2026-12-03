@@ -286,6 +286,21 @@ st.markdown(
         background-color: #FFFFFF !important;
         color: #1C1E21 !important;
     }
+    div[data-baseweb="popover"],
+    div[data-baseweb="popover"] > div,
+    ul[data-baseweb="menu"],
+    ul[data-baseweb="menu"] * {
+        background-color: #FFFFFF !important;
+        color: #1C1E21 !important;
+    }
+
+    ul[data-baseweb="menu"] li:hover,
+    ul[data-baseweb="menu"] li[aria-selected="true"],
+    ul[data-baseweb="menu"] li:hover *,
+    ul[data-baseweb="menu"] li[aria-selected="true"] * {
+        background-color: #E6F0FF !important;
+        color: #0052CC !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
