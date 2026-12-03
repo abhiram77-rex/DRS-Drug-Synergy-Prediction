@@ -28,10 +28,14 @@ st.markdown(
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-        /* Global Canvas & Typography */
+        /* Global Canvas: Dark Tech Background with Subtle Grid */
         html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-            background-color: #FFFFFF !important;
-            color: #0F172A !important;
+            background-color: #0B1120 !important;
+            background-image: 
+                linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px) !important;
+            background-size: 35px 35px !important;
+            color: #E2E8F0 !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
         }
         #MainMenu, footer, header {visibility: hidden;}
@@ -43,26 +47,30 @@ st.markdown(
             max-width: 1340px !important;
         }
 
-        /* Header */
+        /* Typography & Headers */
+        h1, h2, h3, h4, h5, h6, p, span, div, label { color: #E2E8F0 !important; }
+        
         .eyebrow {
             font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
+            font-weight: 700;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: #0D9488;
+            color: #2DD4BF !important;
+            text-shadow: 0 0 10px rgba(45, 212, 191, 0.4);
             margin-bottom: 0.3rem;
         }
         .main-title {
-            font-size: 1.85rem;
-            font-weight: 500;
-            color: #0F172A;
+            font-size: 2.15rem;
+            font-weight: 600;
+            color: #06B6D4 !important;
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
             margin: 0 0 0.5rem 0;
-            letter-spacing: -0.015em;
+            letter-spacing: -0.02em;
         }
         .subtitle {
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 400;
-            color: #475569;
+            color: #94A3B8 !important;
             line-height: 1.6;
             margin-bottom: 1.5rem;
             max-width: 880px;
@@ -70,328 +78,181 @@ st.markdown(
 
         /* Inline Code Pills */
         code {
-            background-color: #F1F5F9 !important;
-            color: #0F172A !important;
-            border: 1px solid #CBD5E1;
-            border-radius: 5px;
+            background-color: rgba(15, 23, 42, 0.8) !important;
+            color: #2DD4BF !important;
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            border-radius: 6px;
             padding: 2px 6px;
-            font-size: 0.82rem;
-            font-weight: 500;
+            font-size: 0.85rem;
         }
 
-        /* Searchable Dropdowns & Text Inputs (Forced Pure White) */
-        .stSelectbox label p, .stTextInput label p, .stRadio label p, .stSlider label p {
-            color: #334155 !important;
-            font-weight: 500 !important;
-            font-size: 0.85rem !important;
-        }
+        /* Dropdowns & Text Inputs */
         div[data-baseweb="select"] > div,
         div[data-baseweb="input"] > div {
-            background-color: #FFFFFF !important;
-            border: 1px solid #CBD5E1 !important;
+            background-color: rgba(15, 23, 42, 0.7) !important;
+            border: 1px solid rgba(6, 182, 212, 0.3) !important;
             border-radius: 8px !important;
-            min-height: 44px;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            min-height: 46px;
+            transition: all 0.2s ease;
         }
         div[data-baseweb="select"] > div:hover,
         div[data-baseweb="input"] > div:hover {
-            border-color: #0D9488 !important;
-            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.08);
+            border-color: #06B6D4 !important;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.3) !important;
         }
-        div[data-baseweb="select"] span,
-        div[data-baseweb="select"] div,
-        div[data-baseweb="select"] input,
-        div[data-baseweb="input"] input {
-            background-color: transparent !important;
-            color: #0F172A !important;
-            font-weight: 400 !important;
+        div[data-baseweb="select"] span, div[data-baseweb="input"] input {
+            color: #F8FAFC !important;
+            font-weight: 500 !important;
         }
-        div[data-baseweb="select"] svg {
-            fill: #475569 !important;
+        div[data-baseweb="select"] svg { fill: #94A3B8 !important; }
+        
+        /* Dropdown Popover Menus */
+        div[data-baseweb="popover"], ul[data-baseweb="menu"] {
+            background-color: #0F172A !important;
+            border: 1px solid #06B6D4 !important;
+            border-radius: 8px !important;
         }
-        div[data-baseweb="popover"],
-        div[data-baseweb="popover"] > div,
-        ul[data-baseweb="menu"] {
-            background-color: #FFFFFF !important;
-            border: 1px solid #CBD5E1 !important;
-            color: #0F172A !important;
-        }
-        ul[data-baseweb="menu"] li,
-        ul[data-baseweb="menu"] li div,
-        ul[data-baseweb="menu"] li span {
-            background-color: #FFFFFF !important;
-            color: #0F172A !important;
-        }
-        ul[data-baseweb="menu"] li:hover,
-        ul[data-baseweb="menu"] li[aria-selected="true"] {
-            background-color: #F0FDFA !important;
-            color: #0F172A !important;
-        }
-
-        /* Radio Group Pills */
-        div[role="radiogroup"] label p {
-            color: #0F172A !important;
-            font-weight: 400 !important;
+        ul[data-baseweb="menu"] li { color: #E2E8F0 !important; background-color: transparent !important; }
+        ul[data-baseweb="menu"] li:hover, ul[data-baseweb="menu"] li[aria-selected="true"] {
+            background-color: rgba(6, 182, 212, 0.2) !important;
+            color: #2DD4BF !important;
         }
 
         /* Primary Button (Predict Synergy) */
         button[kind="primary"] {
-            background-color: #0F172A !important;
+            background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%) !important;
             color: #FFFFFF !important;
             border: none !important;
             border-radius: 8px !important;
-            font-weight: 500 !important;
-            min-height: 44px;
-            padding: 0.55rem 1.35rem !important;
-            transition: transform 0.1s ease, background-color 0.15s ease;
-        }
-        button[kind="primary"] p {
-            color: #FFFFFF !important;
-        }
-        button[kind="primary"]:hover {
-            background-color: #0D9488 !important;
-        }
-
-        /* Secondary Preset & Utility Buttons */
-        button[kind="secondary"] {
-            background-color: #F8FAFC !important;
-            color: #0F172A !important;
-            border: 1px solid #CBD5E1 !important;
-            border-radius: 8px !important;
-            font-weight: 500 !important;
-            min-height: 38px;
-            padding: 0.35rem 0.9rem !important;
-            transition: all 0.15s ease;
-        }
-        button[kind="secondary"] p {
-            color: #0F172A !important;
-            font-size: 0.84rem !important;
-        }
-        button[kind="secondary"]:hover {
-            background-color: #F0FDFA !important;
-            border-color: #0D9488 !important;
-        }
-
-        /* Secondary Download Button */
-        div.stDownloadButton > button {
-            background-color: #FFFFFF !important;
-            color: #0F172A !important;
-            border: 1px solid #CBD5E1 !important;
-            border-radius: 8px !important;
-            font-weight: 500 !important;
-            padding: 0.5rem 1.15rem !important;
-        }
-        div.stDownloadButton > button p {
-            color: #0F172A !important;
-        }
-        div.stDownloadButton > button:hover {
-            background-color: #F8FAFC !important;
-            border-color: #0D9488 !important;
-        }
-
-        /* Tabs (Teal Active Indicator) */
-        div[data-baseweb="tab-list"] {
-            border-bottom: 1px solid #E2E8F0 !important;
-            gap: 1.5rem;
-        }
-        button[data-baseweb="tab"] {
-            background-color: transparent !important;
-            border-bottom: 2px solid transparent !important;
-            padding-bottom: 0.65rem !important;
-        }
-        button[data-baseweb="tab"] p {
-            color: #64748B !important;
-            font-weight: 500 !important;
-            font-size: 0.94rem !important;
-        }
-        button[data-baseweb="tab"][aria-selected="true"] {
-            border-bottom: 2px solid #0D9488 !important;
-        }
-        button[data-baseweb="tab"][aria-selected="true"] p {
-            color: #0D9488 !important;
             font-weight: 600 !important;
+            min-height: 46px;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4) !important;
+            transition: all 0.2s ease;
         }
-        div[data-baseweb="tab-highlight"] {
-            background-color: #0D9488 !important;
-        }
-
-        /* Custom Clinical Callout Banner */
-        .clinical-banner {
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-left: 4px solid #0D9488;
-            border-radius: 8px;
-            padding: 1rem 1.25rem;
-            color: #0F172A;
-            font-size: 0.92rem;
-            line-height: 1.55;
+        button[kind="primary"] p { color: #FFFFFF !important; }
+        button[kind="primary"]:hover {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.6) !important;
+            transform: translateY(-1px);
         }
 
-        /* Metric & Summary Cards */
-        .metric-card {
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
-            padding: 1.35rem 1.6rem;
-            height: 100%;
-            transition: border-color 0.15s ease;
+        /* Secondary Buttons (Presets) */
+        button[kind="secondary"] {
+            background-color: rgba(15, 23, 42, 0.6) !important;
+            color: #E2E8F0 !important;
+            border: 1px solid rgba(6, 182, 212, 0.3) !important;
+            border-radius: 8px !important;
+            font-weight: 500 !important;
+            transition: all 0.2s ease;
         }
-        .metric-card:hover {
-            border-color: #CBD5E1;
+        button[kind="secondary"] p { color: #E2E8F0 !important; }
+        button[kind="secondary"]:hover {
+            border-color: #2DD4BF !important;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.3) !important;
         }
+
+        /* Glassmorphism Cards */
+        .metric-card, .pathway-card, .clinical-banner, .drs-table-wrap {
+            background: rgba(30, 41, 59, 0.5) !important;
+            border: 1px solid rgba(6, 182, 212, 0.2) !important;
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .metric-card:hover, .pathway-card:hover {
+            border-color: rgba(45, 212, 191, 0.5) !important;
+            transform: translateY(-2px);
+        }
+        .clinical-banner { border-left: 4px solid #06B6D4 !important; }
+        .pathway-card { border-left: 4px solid #2DD4BF !important; }
+
+        /* Text inside Cards */
         .card-label {
-            font-size: 0.74rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            color: #64748B;
+            color: #94A3B8;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 0.35rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
         }
         .card-score {
-            font-size: 2.2rem;
-            font-weight: 500;
-            color: #0F172A;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-            margin: 0.2rem 0 0.45rem 0;
-        }
-        .card-note {
-            font-size: 0.84rem;
-            color: #475569;
-            line-height: 1.5;
-        }
-
-        /* Interactive ZIP Spectrum Bar */
-        .spectrum-wrap {
-            margin-top: 0.75rem;
-            margin-bottom: 0.35rem;
-        }
-        .spectrum-track {
-            position: relative;
-            height: 8px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #94A3B8 0%, #E2E8F0 50%, #0D9488 100%);
-            border: 1px solid #CBD5E1;
-        }
-        .spectrum-pin {
-            position: absolute;
-            top: -5px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background-color: #0F172A;
-            border: 2.5px solid #FFFFFF;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
-            transform: translateX(-50%);
-        }
-        .spectrum-labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.72rem;
-            color: #64748B;
-            margin-top: 0.35rem;
-            font-weight: 500;
-        }
-
-        /* Pure-White Full-Width Clinical Data Table */
-        .drs-table-wrap {
-            width: 100%;
-            overflow-x: auto;
-            background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
-            margin-top: 0.5rem;
-        }
-        table.drs-table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: #FFFFFF;
-            color: #0F172A;
-            font-size: 0.88rem;
-            text-align: left;
-        }
-        table.drs-table thead th {
-            background-color: #F8FAFC;
-            color: #475569;
+            font-size: 2.4rem;
             font-weight: 600;
-            font-size: 0.75rem;
+            color: #2DD4BF;
+            text-shadow: 0 0 15px rgba(45, 212, 191, 0.3);
+            margin: 0.2rem 0 0.5rem 0;
+        }
+        .card-note { font-size: 0.9rem; color: #CBD5E1; }
+
+        /* Dark Mode Tables */
+        .drs-table-wrap { overflow: hidden; margin-top: 1rem; padding: 0 !important; }
+        table.drs-table { width: 100%; border-collapse: collapse; background: transparent; }
+        table.drs-table thead th {
+            background-color: rgba(15, 23, 42, 0.9);
+            color: #2DD4BF;
+            font-weight: 600;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.8rem 1rem;
-            border-bottom: 1px solid #E2E8F0;
-            white-space: nowrap;
+            padding: 1rem;
+            border-bottom: 1px solid #06B6D4;
         }
         table.drs-table tbody td {
-            padding: 0.72rem 1rem;
-            border-bottom: 1px solid #F1F5F9;
-            color: #0F172A;
-            vertical-align: middle;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(6, 182, 212, 0.1);
+            color: #E2E8F0;
         }
-        table.drs-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-        table.drs-table tbody tr:hover {
-            background-color: #F0FDFA;
-        }
+        table.drs-table tbody tr:hover { background-color: rgba(6, 182, 212, 0.08); }
+
+        /* Badges & Chips */
         .badge-pos {
-            display: inline-block;
-            background-color: #CCFBF1;
-            color: #0F766E;
-            font-weight: 500;
-            font-size: 0.78rem;
-            padding: 3px 9px;
-            border-radius: 999px;
-            white-space: nowrap;
+            background-color: rgba(45, 212, 191, 0.15);
+            color: #2DD4BF;
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 6px;
         }
         .badge-neg {
-            display: inline-block;
-            background-color: #F1F5F9;
-            color: #475569;
-            font-weight: 500;
-            font-size: 0.78rem;
-            padding: 3px 9px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        /* Biological Pathway Cards */
-        .pathway-card {
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-left: 3px solid #0D9488;
-            border-radius: 8px;
-            padding: 1.1rem 1.35rem;
-            margin-bottom: 0.85rem;
-        }
-        .pathway-title {
-            font-size: 1.02rem;
+            background-color: rgba(148, 163, 184, 0.15);
+            color: #94A3B8;
+            border: 1px solid rgba(148, 163, 184, 0.3);
             font-weight: 600;
-            color: #0F172A;
-            margin-bottom: 0.35rem;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 6px;
         }
         .gene-chip {
-            display: inline-block;
-            background-color: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            color: #0F172A;
-            font-size: 0.78rem;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #E2E8F0;
+            font-size: 0.8rem;
             font-weight: 500;
-            padding: 2px 8px;
+            padding: 3px 10px;
             border-radius: 6px;
-            margin-right: 0.35rem;
-            margin-top: 0.25rem;
+            margin: 0.25rem 0.35rem 0 0;
+            display: inline-block;
         }
 
-        /* Expander Border */
-        details {
-            background-color: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            border-radius: 8px !important;
+        /* ZIP Score Spectrum Bar */
+        .spectrum-track {
+            background: linear-gradient(90deg, #475569 0%, #1E293B 50%, #2DD4BF 100%) !important;
+            border: 1px solid rgba(6, 182, 212, 0.3) !important;
         }
-        details summary, details summary p {
-            color: #0F172A !important;
-            font-weight: 500 !important;
+        .spectrum-pin {
+            background-color: #0F172A !important;
+            border: 2.5px solid #2DD4BF !important;
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.8) !important;
         }
+        .spectrum-labels { color: #94A3B8 !important; }
+        
+        /* Tabs */
+        button[data-baseweb="tab"] p { color: #94A3B8 !important; }
+        button[data-baseweb="tab"][aria-selected="true"] p { color: #2DD4BF !important; text-shadow: 0 0 8px rgba(45, 212, 191, 0.4); }
+        button[data-baseweb="tab"][aria-selected="true"] { border-bottom: 2px solid #2DD4BF !important; }
+        div[data-baseweb="tab-highlight"] { background-color: #2DD4BF !important; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -501,18 +362,22 @@ def run_combination_analysis(drug_1: str, drug_2: str) -> None:
 
 
 def render_gene_pathway_impact_chart(df: pd.DataFrame, shap_col: str, top_n: int) -> plt.Figure:
-    """Render a full-width horizontal SHAP impact bar chart labeled with Drug, Gene, and Pathway."""
+    """Render a full-width horizontal SHAP impact bar chart customized for dark mode."""
     plot_df = df.head(top_n).iloc[::-1].copy()
     labels = [
         f"{row['drug_name']} · {row['Gene Label']}  |  {row['biological_pathway']}"
         for _, row in plot_df.iterrows()
     ]
     values = plot_df[shap_col].astype(float).tolist()
-    colors = ["#0D9488" if v >= 0 else "#64748B" for v in values]
+    
+    # Cyan for positive synergy, Muted slate for negative
+    colors = ["#2DD4BF" if v >= 0 else "#64748B" for v in values]
 
     fig, ax = plt.subplots(figsize=(11.5, max(3.6, len(plot_df) * 0.43)), dpi=150)
-    fig.patch.set_facecolor("#FFFFFF")
-    ax.set_facecolor("#FFFFFF")
+    
+    # Set dark canvas backgrounds
+    fig.patch.set_facecolor("#0B1120")
+    ax.set_facecolor("#0B1120")
 
     y_pos = range(len(labels))
     bars = ax.barh(y_pos, values, height=0.56, color=colors, edgecolor="none")
@@ -530,31 +395,34 @@ def render_gene_pathway_impact_chart(df: pd.DataFrame, shap_col: str, top_n: int
             va="center",
             ha=ha,
             fontsize=8.5,
-            color="#0F172A",
-            fontweight="500",
+            color="#E2E8F0",  # Light text for the bar values
+            fontweight="600",
         )
 
-    ax.axvline(0, color="#CBD5E1", linewidth=1.0)
+    ax.axvline(0, color="#475569", linewidth=1.2)
     ax.set_yticks(list(y_pos))
-    ax.set_yticklabels(labels, fontsize=8.8, color="#1E293B")
+    ax.set_yticklabels(labels, fontsize=8.8, color="#CBD5E1")
     ax.set_xlim(-max_abs * 1.25, max_abs * 1.25)
-    ax.set_xlabel("SHAP Impact on Symmetry-Averaged ZIP Score", fontsize=9, color="#64748B", labelpad=8)
+    ax.set_xlabel("SHAP Impact on Symmetry-Averaged ZIP Score", fontsize=9, color="#94A3B8", labelpad=8)
+    
     ax.set_title(
         f"Top {len(plot_df)} Gene-Level SHAP Contributions & Mapped Biological Pathways",
         fontsize=10.5,
         fontweight="600",
-        color="#0F172A",
+        color="#2DD4BF",  # Cyan title
         loc="left",
         pad=12,
     )
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#E2E8F0")
-    ax.spines["bottom"].set_color("#E2E8F0")
-    ax.tick_params(axis="x", colors="#64748B", labelsize=8.5)
+    ax.spines["left"].set_color("#334155")
+    ax.spines["bottom"].set_color("#334155")
+    ax.tick_params(axis="x", colors="#94A3B8", labelsize=8.5)
     ax.tick_params(axis="y", length=0)
-    ax.grid(axis="x", linestyle="--", alpha=0.45, color="#CBD5E1")
+    
+    # Cyan-tinted dashed grid lines
+    ax.grid(axis="x", linestyle="--", alpha=0.15, color="#06B6D4")
     ax.set_axisbelow(True)
 
     plt.tight_layout()
