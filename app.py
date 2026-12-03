@@ -601,6 +601,20 @@ dropdown_options = sorted(set(available_drugs).union(st.session_state.get("custo
 st.session_state.setdefault("selected_drug_1", None)
 st.session_state.setdefault("selected_drug_2", None)
 
+def swap_selected_drugs():
+    d1_curr = st.session_state.get("selected_drug_1")
+    d2_curr = st.session_state.get("selected_drug_2")
+    st.session_state["selected_drug_1"] = d2_curr
+    st.session_state["selected_drug_2"] = d1_curr
+    if d1_curr and d2_curr and d1_curr != d2_curr:
+        try:
+            run_combination_analysis(d2_curr, d1_curr)
+        except Exception as exc:
+            st.session_state["swap_error_msg"] = f"Backend execution error: {exc}"
+
+if "swap_error_msg" in st.session_state:
+    st.error(st.session_state.pop("swap_error_msg"))
+
 st.subheader("Select Drug Combination")
 
 # Quick-Load Benchmark Combinations (One-Click Exploration)
@@ -637,18 +651,14 @@ with col1:
     )
 
 with col_swap:
-    if st.button("⇄", key="swap_drugs_btn", type="secondary", help="Swap Drug 1 & Drug 2 to verify symmetry invariance", width="stretch"):
-        d1_curr = st.session_state.get("selected_drug_1")
-        d2_curr = st.session_state.get("selected_drug_2")
-        st.session_state["selected_drug_1"] = d2_curr
-        st.session_state["selected_drug_2"] = d1_curr
-        if d1_curr and d2_curr and d1_curr != d2_curr:
-            with st.spinner(f"Verifying order invariance for {d2_curr} + {d1_curr}..."):
-                try:
-                    run_combination_analysis(d2_curr, d1_curr)
-                except Exception as exc:
-                    st.error(f"Backend execution error: {exc}")
-        st.rerun()
+    st.button(
+        "⇄",
+        key="swap_drugs_btn",
+        type="secondary",
+        help="Swap Drug 1 & Drug 2 to verify symmetry invariance",
+        width="stretch",
+        on_click=swap_selected_drugs,
+    )
 
 with col2:
     drug_2 = st.selectbox(
