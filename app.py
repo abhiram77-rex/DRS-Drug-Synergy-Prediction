@@ -332,12 +332,18 @@ st.markdown(
         color: #FFFFFF !important;
     }
     
-    /* FORCE UPLOADED FILE TEXT WHITE (Targeting the correct wrapper) */
-        div[data-testid="stFileUploader"] [data-testid="stUploadedFile"] *,
-        div[data-testid="stFileUploader"] ul * {
-            color: #FFFFFF !important;
-            fill: #FFFFFF !important;
-        }
+    /* BULLETPROOF FILE PILL OVERRIDE (Targeting raw HTML tags) */
+    div[data-testid="stFileUploader"] ul li,
+    div[data-testid="stFileUploader"] ul li div {
+        background-color: #F8FAFC !important;
+    }
+    div[data-testid="stFileUploader"] ul li p,
+    div[data-testid="stFileUploader"] ul li small,
+    div[data-testid="stFileUploader"] ul li svg {
+        color: #1C1E21 !important;
+        fill: #1C1E21 !important;
+        background-color: transparent !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
