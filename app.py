@@ -301,6 +301,31 @@ st.markdown(
         background-color: #E6F0FF !important;
         color: #0052CC !important;
     }
+    [data-testid="stSelectboxVirtualDropdown"],
+        [data-testid="stSelectboxVirtualDropdown"] > div,
+        [data-testid="stSelectboxVirtualDropdown"] ul,
+        [data-testid="stSelectboxVirtualDropdown"] li,
+        ul[role="listbox"],
+        li[role="option"] {
+            background-color: #FFFFFF !important;
+            color: #1C1E21 !important;
+        }
+
+        [data-testid="stSelectboxVirtualDropdown"] li:hover,
+        [data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"],
+        li[role="option"]:hover,
+        li[role="option"][aria-selected="true"] {
+            background-color: #E6F0FF !important;
+            color: #0052CC !important;
+        }
+
+        div[data-baseweb="select"] > div,
+        div[data-baseweb="select"] > div > div,
+        div[data-baseweb="select"] input,
+        div[data-baseweb="select"] [data-testid="stMarkdownContainer"] p {
+            background-color: #FFFFFF !important;
+            color: #1C1E21 !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
