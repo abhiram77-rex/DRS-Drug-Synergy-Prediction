@@ -329,7 +329,7 @@ st.markdown(
     /* Fix Tooltip and Uploader File Name Text Visibility */
     [data-testid="stTooltipContent"],
     [data-testid="stTooltipContent"] * {
-        color: #FFFFFF !important;
+        color: #1C1E21 !important;
     }
     
     /* BULLETPROOF FILE PILL OVERRIDE (Targeting raw HTML tags) */
