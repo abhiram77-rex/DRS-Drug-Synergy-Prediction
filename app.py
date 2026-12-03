@@ -332,18 +332,12 @@ st.markdown(
         color: #FFFFFF !important;
     }
     
-    /* NUCLEAR OPTION: Maximum Specificity for Uploaded File Pill */
-        body [data-testid="stFileUploadDropzone"] [data-testid="stUploadedFile"] > div,
-        body [data-testid="stFileUploaderDropzone"] [data-testid="stUploadedFile"] > div {
-            background-color: #F8FAFC !important;
-            border: 1px solid #CBD5E1 !important;
-        }
-        
-        body [data-testid="stFileUploadDropzone"] [data-testid="stUploadedFile"] *,
-        body [data-testid="stFileUploaderDropzone"] [data-testid="stUploadedFile"] * {
-            color: #1C1E21 !important;
-            fill: #1C1E21 !important;
-            background-color: transparent !important;
+    /* FORCE UPLOADED FILE TEXT WHITE (Maximum Specificity) */
+        section[data-testid="stFileUploaderDropzone"] div[data-testid="stUploadedFile"] span,
+        section[data-testid="stFileUploaderDropzone"] div[data-testid="stUploadedFile"] small,
+        section[data-testid="stFileUploaderDropzone"] div[data-testid="stUploadedFile"] svg {
+            color: #FFFFFF !important;
+            fill: #FFFFFF !important;
         }
     </style>
     """,
