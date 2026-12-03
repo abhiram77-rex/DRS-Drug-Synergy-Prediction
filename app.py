@@ -332,11 +332,10 @@ st.markdown(
         color: #FFFFFF !important;
     }
     
-    [data-testid="stUploadedFile"],
-    [data-testid="stUploadedFile"] *,
-    [data-testid="stFileUploaderFileName"] {
-        color: #FFFFFF !important;
-    }
+    section[data-testid="stFileUploaderDropzone"] [data-testid="stUploadedFile"],
+        section[data-testid="stFileUploaderDropzone"] [data-testid="stUploadedFile"] * {
+            color: #FFFFFF !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
