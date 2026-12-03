@@ -326,14 +326,15 @@ st.markdown(
             background-color: #FFFFFF !important;
             color: #1C1E21 !important;
         }
-        /* Fix Tooltip Text Visibility */
-        div[data-baseweb="tooltip"],
-        div[data-baseweb="tooltip"] > div,
-        div[data-baseweb="tooltip"] * {
-            background-color: #1C1E21 !important;
-            color: #FFFFFF !important;
-            font-size: 0.85rem !important;
-        }
+    /* Fix Tooltip and Uploader File Name Text Visibility */
+    [data-testid="stTooltipContent"],
+    [data-testid="stTooltipContent"] * {
+        color: #FFFFFF !important;
+    }
+    
+    [data-testid="stFileUploaderFileName"] {
+        color: #1C1E21 !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
