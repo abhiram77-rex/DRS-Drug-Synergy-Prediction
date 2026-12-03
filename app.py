@@ -596,40 +596,55 @@ st.markdown(
 st.markdown("### 🔬 Test Custom Drug Signatures")
 st.info("Upload a CSV containing a custom drug name and its 12,328 LINCS L1000 gene expression values.")
 
-# NEW: Check memory for a successful upload and draw the green banner, then clear it
-if "upload_success" in st.session_state:
-    st.success(f"Successfully injected {st.session_state['upload_success']} custom drugs! Select them below.")
-    del st.session_state["upload_success"]
+st.session_state.setdefault("last_uploaded_key", None)
+st.session_state.setdefault("custom_uploaded_names", set())
 
 uploaded_file = st.file_uploader("Upload Custom Drug CSV", type=["csv"])
 
 if uploaded_file is not None:
-    try:
-        user_df = pd.read_csv(uploaded_file)
-        
-        # Read backend dataset and append the custom drug so predict_synergy() can find it
-        existing_df = pd.read_csv("data/processed/drs_features.csv")
-        
-        if "DRUG_NAME_LOWER" in user_df.columns:
-            new_drugs = user_df[~user_df["DRUG_NAME_LOWER"].isin(existing_df["DRUG_NAME_LOWER"])]
-            if not new_drugs.empty:
-                # NEW: Force exact column alignment so XGBoost reads the correct genes
-                try:
-                    new_drugs = new_drugs[existing_df.columns]
-                except KeyError:
-                    st.error("Upload failed: The uploaded CSV is missing required gene columns.")
-                    st.stop()
-                
-                new_drugs.to_csv("data/processed/drs_features.csv", mode="a", header=False, index=False)
-                load_drug_catalog.clear() # Force Streamlit to re-fetch the updated catalog
-                # NEW: Save success state to memory and instantly rerun to update dropdowns
-                st.session_state["upload_success"] = len(new_drugs)
-                st.rerun()
-        else:
-            st.error("Uploaded CSV must contain a 'DRUG_NAME_LOWER' column.")
+    file_key = f"{uploaded_file.name}:{uploaded_file.size}"
+    
+    # Only process if we haven't parsed this exact file yet
+    if file_key != st.session_state["last_uploaded_key"]:
+        try:
+            user_df = pd.read_csv(uploaded_file)
+            existing_df = pd.read_csv("data/processed/drs_features.csv")
             
-    except Exception as e:
-        st.error(f"Error processing custom dataset: {e}")
+            if "DRUG_NAME_LOWER" in user_df.columns:
+                user_df["DRUG_NAME_LOWER"] = user_df["DRUG_NAME_LOWER"].astype(str).str.strip().str.lower()
+                
+                # Check for duplicates
+                known_names = set(existing_df["DRUG_NAME_LOWER"].astype(str).str.strip().str.lower())
+                new_drugs = user_df[~user_df["DRUG_NAME_LOWER"].isin(known_names)].copy()
+                
+                if not new_drugs.empty:
+                    try:
+                        new_drugs = new_drugs[existing_df.columns]
+                        
+                        # 1. Write to disk so the prediction backend can run inference
+                        new_drugs.to_csv("data/processed/drs_features.csv", mode="a", header=False, index=False)
+                        
+                        # 2. Save names to memory to instantly bypass any backend cache
+                        st.session_state["custom_uploaded_names"].update(new_drugs["DRUG_NAME_LOWER"].tolist())
+                        
+                        load_drug_catalog.clear()
+                        st.session_state["last_uploaded_key"] = file_key
+                        st.session_state["upload_success_msg"] = f"Successfully injected {len(new_drugs)} custom drug(s)!"
+                        st.rerun()
+                        
+                    except KeyError:
+                        st.error("Upload failed: The uploaded CSV is missing required gene columns.")
+                else:
+                    st.session_state["last_uploaded_key"] = file_key
+                    st.info("No new drugs found. They are already in the catalog.")
+            else:
+                st.error("Uploaded CSV must contain a 'DRUG_NAME_LOWER' column.")
+                
+        except Exception as e:
+            st.error(f"Error processing custom dataset: {e}")
+
+if "upload_success_msg" in st.session_state:
+    st.success(st.session_state.pop("upload_success_msg"))
 # --- END NEW FILE UPLOAD CODE ---
 
 try:
@@ -637,7 +652,7 @@ try:
 except Exception as exc:
     st.error(f"Failed to load drug catalog from `src.prediction.predictor.get_available_drugs()`: {exc}")
     st.stop()
-
+dropdown_options = sorted(set(available_drugs).union(st.session_state.get("custom_uploaded_names", set())))
 st.session_state.setdefault("selected_drug_1", None)
 st.session_state.setdefault("selected_drug_2", None)
 
@@ -671,7 +686,7 @@ col1, col_swap, col2, col3 = st.columns([1.55, 0.32, 1.55, 0.95], gap="small", v
 with col1:
     drug_1 = st.selectbox(
         "Drug 1",
-        options=available_drugs,
+        options=dropdown_options,
         key="selected_drug_1",
         placeholder="Search or select Drug 1...",
     )
@@ -693,7 +708,7 @@ with col_swap:
 with col2:
     drug_2 = st.selectbox(
         "Drug 2",
-        options=available_drugs,
+        options=dropdown_options,
         key="selected_drug_2",
         placeholder="Search or select Drug 2...",
     )
