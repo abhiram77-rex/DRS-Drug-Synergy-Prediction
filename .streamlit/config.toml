@@ -1,7 +1,7 @@
 ﻿[theme]
 base="light"
-backgroundColor="#FFFFFF"
-secondaryBackgroundColor="#F8FAFC"
-primaryColor="#0D9488"
-textColor="#0F172A"
+backgroundColor="#F5F3EB"
+secondaryBackgroundColor="#FFFFFF"
+primaryColor="#0066FF"
+textColor="#1C1E21"
 font="sans serif"
