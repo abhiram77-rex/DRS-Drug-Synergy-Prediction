@@ -332,10 +332,9 @@ st.markdown(
         color: #FFFFFF !important;
     }
     
-    /* FORCE UPLOADED FILE TEXT WHITE (Maximum Specificity) */
-        section[data-testid="stFileUploaderDropzone"] div[data-testid="stUploadedFile"] span,
-        section[data-testid="stFileUploaderDropzone"] div[data-testid="stUploadedFile"] small,
-        section[data-testid="stFileUploaderDropzone"] div[data-testid="stUploadedFile"] svg {
+    /* FORCE UPLOADED FILE TEXT WHITE (Targeting the correct wrapper) */
+        div[data-testid="stFileUploader"] [data-testid="stUploadedFile"] *,
+        div[data-testid="stFileUploader"] ul * {
             color: #FFFFFF !important;
             fill: #FFFFFF !important;
         }
