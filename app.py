@@ -332,15 +332,18 @@ st.markdown(
         color: #FFFFFF !important;
     }
     
-    /* Make the uploaded file pill match the light theme */
+    /* Completely override Streamlit's nested dark backgrounds for the file pill */
     [data-testid="stUploadedFile"] {
         background-color: #F8FAFC !important;
         border: 1px solid #CBD5E1 !important;
         border-radius: 6px !important;
     }
-    [data-testid="stUploadedFile"], 
     [data-testid="stUploadedFile"] * {
+        background-color: transparent !important;
         color: #1C1E21 !important;
+    }
+    [data-testid="stUploadedFile"] svg {
+        fill: #1C1E21 !important;
     }
     </style>
     """,
