@@ -628,6 +628,11 @@ if uploaded_file is not None:
                         st.session_state["custom_uploaded_names"].update(new_drugs["DRUG_NAME_LOWER"].tolist())
                         
                         load_drug_catalog.clear()
+                        # --- CLEAR BACKEND MEMORY CACHE ---
+                        from src.prediction.predictor import load_features, feature_layout
+                        load_features.cache_clear()
+                        feature_layout.cache_clear()
+                        # ----------------------------------
                         st.session_state["last_uploaded_key"] = file_key
                         st.session_state["upload_success_msg"] = f"Successfully injected {len(new_drugs)} custom drug(s)!"
                         st.rerun()
