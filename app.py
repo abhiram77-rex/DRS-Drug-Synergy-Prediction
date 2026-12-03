@@ -332,10 +332,16 @@ st.markdown(
         color: #FFFFFF !important;
     }
     
-    section[data-testid="stFileUploaderDropzone"] [data-testid="stUploadedFile"],
-        section[data-testid="stFileUploaderDropzone"] [data-testid="stUploadedFile"] * {
-            color: #FFFFFF !important;
-        }
+    /* Make the uploaded file pill match the light theme */
+    [data-testid="stUploadedFile"] {
+        background-color: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 6px !important;
+    }
+    [data-testid="stUploadedFile"], 
+    [data-testid="stUploadedFile"] * {
+        color: #1C1E21 !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
