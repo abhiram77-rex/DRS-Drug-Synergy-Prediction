@@ -332,8 +332,10 @@ st.markdown(
         color: #FFFFFF !important;
     }
     
+    [data-testid="stUploadedFile"],
+    [data-testid="stUploadedFile"] *,
     [data-testid="stFileUploaderFileName"] {
-        color: #1C1E21 !important;
+        color: #FFFFFF !important;
     }
     </style>
     """,
