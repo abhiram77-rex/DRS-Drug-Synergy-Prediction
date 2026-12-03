@@ -28,14 +28,10 @@ st.markdown(
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-        /* Global Canvas: Dark Tech Background with Subtle Grid */
+        /* Global Canvas: Light Beige Background */
         html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-            background-color: #0B1120 !important;
-            background-image: 
-                linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px) !important;
-            background-size: 35px 35px !important;
-            color: #E2E8F0 !important;
+            background-color: #F5F3EB !important;
+            color: #1C1E21 !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
         }
         #MainMenu, footer, header {visibility: hidden;}
@@ -47,30 +43,28 @@ st.markdown(
             max-width: 1340px !important;
         }
 
-        /* Typography & Headers */
-        h1, h2, h3, h4, h5, h6, p, span, div, label { color: #E2E8F0 !important; }
+        /* Typography & Headers (Very Dark Charcoal) */
+        h1, h2, h3, h4, h5, h6, p, span, div, label { color: #1C1E21 !important; }
         
         .eyebrow {
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: #2DD4BF !important;
-            text-shadow: 0 0 10px rgba(45, 212, 191, 0.4);
+            color: #0066FF !important;
             margin-bottom: 0.3rem;
         }
         .main-title {
             font-size: 2.15rem;
             font-weight: 600;
-            color: #06B6D4 !important;
-            text-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+            color: #111315 !important;
             margin: 0 0 0.5rem 0;
             letter-spacing: -0.02em;
         }
         .subtitle {
             font-size: 1rem;
             font-weight: 400;
-            color: #94A3B8 !important;
+            color: #4A5568 !important;
             line-height: 1.6;
             margin-bottom: 1.5rem;
             max-width: 880px;
@@ -78,9 +72,9 @@ st.markdown(
 
         /* Inline Code Pills */
         code {
-            background-color: rgba(15, 23, 42, 0.8) !important;
-            color: #2DD4BF !important;
-            border: 1px solid rgba(45, 212, 191, 0.3);
+            background-color: #E2E8F0 !important;
+            color: #0052CC !important;
+            border: 1px solid #CBD5E1;
             border-radius: 6px;
             padding: 2px 6px;
             font-size: 0.85rem;
@@ -89,147 +83,151 @@ st.markdown(
         /* Dropdowns & Text Inputs */
         div[data-baseweb="select"] > div,
         div[data-baseweb="input"] > div {
-            background-color: rgba(15, 23, 42, 0.7) !important;
-            border: 1px solid rgba(6, 182, 212, 0.3) !important;
+            background-color: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
             border-radius: 8px !important;
             min-height: 46px;
             transition: all 0.2s ease;
         }
         div[data-baseweb="select"] > div:hover,
         div[data-baseweb="input"] > div:hover {
-            border-color: #06B6D4 !important;
-            box-shadow: 0 0 10px rgba(6, 182, 212, 0.3) !important;
+            border-color: #0066FF !important;
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15) !important;
         }
         div[data-baseweb="select"] span, div[data-baseweb="input"] input {
-            color: #F8FAFC !important;
+            color: #1C1E21 !important;
             font-weight: 500 !important;
         }
-        div[data-baseweb="select"] svg { fill: #94A3B8 !important; }
+        div[data-baseweb="select"] svg { fill: #4A5568 !important; }
         
         /* Dropdown Popover Menus */
         div[data-baseweb="popover"], ul[data-baseweb="menu"] {
-            background-color: #0F172A !important;
-            border: 1px solid #06B6D4 !important;
+            background-color: #FFFFFF !important;
+            border: 1px solid #0066FF !important;
             border-radius: 8px !important;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
         }
-        ul[data-baseweb="menu"] li { color: #E2E8F0 !important; background-color: transparent !important; }
+        ul[data-baseweb="menu"] li { color: #1C1E21 !important; background-color: transparent !important; }
         ul[data-baseweb="menu"] li:hover, ul[data-baseweb="menu"] li[aria-selected="true"] {
-            background-color: rgba(6, 182, 212, 0.2) !important;
-            color: #2DD4BF !important;
+            background-color: #E6F0FF !important;
+            color: #0052CC !important;
+            font-weight: 600 !important;
         }
 
         /* Primary Button (Predict Synergy) */
         button[kind="primary"] {
-            background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%) !important;
+            background-color: #0066FF !important;
             color: #FFFFFF !important;
             border: none !important;
             border-radius: 8px !important;
-            font-weight: 600 !important;
+            font-weight: 700 !important;
             min-height: 46px;
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4) !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 102, 255, 0.3) !important;
             transition: all 0.2s ease;
         }
         button[kind="primary"] p { color: #FFFFFF !important; }
         button[kind="primary"]:hover {
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.6) !important;
+            background-color: #004DD1 !important;
             transform: translateY(-1px);
+            box-shadow: 0 6px 8px -1px rgba(0, 102, 255, 0.4) !important;
         }
 
         /* Secondary Buttons (Presets) */
         button[kind="secondary"] {
-            background-color: rgba(15, 23, 42, 0.6) !important;
-            color: #E2E8F0 !important;
-            border: 1px solid rgba(6, 182, 212, 0.3) !important;
+            background-color: #FFFFFF !important;
+            color: #1C1E21 !important;
+            border: 1px solid #CBD5E1 !important;
             border-radius: 8px !important;
             font-weight: 500 !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
             transition: all 0.2s ease;
         }
-        button[kind="secondary"] p { color: #E2E8F0 !important; }
+        button[kind="secondary"] p { color: #1C1E21 !important; }
         button[kind="secondary"]:hover {
-            border-color: #2DD4BF !important;
-            box-shadow: 0 0 12px rgba(45, 212, 191, 0.3) !important;
+            border-color: #0066FF !important;
+            color: #0052CC !important;
+            background-color: #F8FAFC !important;
         }
 
-        /* Glassmorphism Cards */
+        /* Crisp White Cards with Soft Shadows */
         .metric-card, .pathway-card, .clinical-banner, .drs-table-wrap {
-            background: rgba(30, 41, 59, 0.5) !important;
-            border: 1px solid rgba(6, 182, 212, 0.2) !important;
+            background-color: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
             border-radius: 12px;
             padding: 1.5rem;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .metric-card:hover, .pathway-card:hover {
-            border-color: rgba(45, 212, 191, 0.5) !important;
+            border-color: #0066FF !important;
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.1);
         }
-        .clinical-banner { border-left: 4px solid #06B6D4 !important; }
-        .pathway-card { border-left: 4px solid #2DD4BF !important; }
+        .clinical-banner { border-left: 4px solid #0066FF !important; }
+        .pathway-card { border-left: 4px solid #0066FF !important; }
 
         /* Text inside Cards */
         .card-label {
             font-size: 0.8rem;
-            font-weight: 600;
-            color: #94A3B8;
+            font-weight: 700;
+            color: #718096;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             margin-bottom: 0.5rem;
         }
         .card-score {
             font-size: 2.4rem;
-            font-weight: 600;
-            color: #2DD4BF;
-            text-shadow: 0 0 15px rgba(45, 212, 191, 0.3);
+            font-weight: 700;
+            color: #0066FF;
             margin: 0.2rem 0 0.5rem 0;
+            letter-spacing: -0.02em;
         }
-        .card-note { font-size: 0.9rem; color: #CBD5E1; }
+        .card-note { font-size: 0.9rem; color: #4A5568; }
 
-        /* Dark Mode Tables */
+        /* Crisp Clean Tables */
         .drs-table-wrap { overflow: hidden; margin-top: 1rem; padding: 0 !important; }
-        table.drs-table { width: 100%; border-collapse: collapse; background: transparent; }
+        table.drs-table { width: 100%; border-collapse: collapse; background: #FFFFFF; }
         table.drs-table thead th {
-            background-color: rgba(15, 23, 42, 0.9);
-            color: #2DD4BF;
-            font-weight: 600;
+            background-color: #F8FAFC;
+            color: #4A5568;
+            font-weight: 700;
             font-size: 0.8rem;
             text-transform: uppercase;
             padding: 1rem;
-            border-bottom: 1px solid #06B6D4;
+            border-bottom: 1px solid #E2E8F0;
         }
         table.drs-table tbody td {
             padding: 0.85rem 1rem;
-            border-bottom: 1px solid rgba(6, 182, 212, 0.1);
-            color: #E2E8F0;
+            border-bottom: 1px solid #F1F5F9;
+            color: #1C1E21;
         }
-        table.drs-table tbody tr:hover { background-color: rgba(6, 182, 212, 0.08); }
+        table.drs-table tbody tr:hover { background-color: #F8FAFC; }
 
         /* Badges & Chips */
         .badge-pos {
-            background-color: rgba(45, 212, 191, 0.15);
-            color: #2DD4BF;
-            border: 1px solid rgba(45, 212, 191, 0.3);
-            font-weight: 600;
+            background-color: #E6F0FF;
+            color: #0052CC;
+            border: 1px solid #0066FF;
+            font-weight: 700;
             font-size: 0.8rem;
             padding: 4px 10px;
             border-radius: 6px;
         }
         .badge-neg {
-            background-color: rgba(148, 163, 184, 0.15);
-            color: #94A3B8;
-            border: 1px solid rgba(148, 163, 184, 0.3);
+            background-color: #F1F5F9;
+            color: #4A5568;
+            border: 1px solid #CBD5E1;
             font-weight: 600;
             font-size: 0.8rem;
             padding: 4px 10px;
             border-radius: 6px;
         }
         .gene-chip {
-            background-color: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            color: #E2E8F0;
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            color: #1C1E21;
             font-size: 0.8rem;
-            font-weight: 500;
+            font-weight: 600;
             padding: 3px 10px;
             border-radius: 6px;
             margin: 0.25rem 0.35rem 0 0;
@@ -238,26 +236,25 @@ st.markdown(
 
         /* ZIP Score Spectrum Bar */
         .spectrum-track {
-            background: linear-gradient(90deg, #475569 0%, #1E293B 50%, #2DD4BF 100%) !important;
-            border: 1px solid rgba(6, 182, 212, 0.3) !important;
+            background: linear-gradient(90deg, #A0AEC0 0%, #E2E8F0 50%, #0066FF 100%) !important;
+            border: 1px solid #E2E8F0 !important;
         }
         .spectrum-pin {
-            background-color: #0F172A !important;
-            border: 2.5px solid #2DD4BF !important;
-            box-shadow: 0 0 10px rgba(45, 212, 191, 0.8) !important;
+            background-color: #1C1E21 !important;
+            border: 2.5px solid #0066FF !important;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) !important;
         }
-        .spectrum-labels { color: #94A3B8 !important; }
+        .spectrum-labels { color: #718096 !important; }
         
         /* Tabs */
-        button[data-baseweb="tab"] p { color: #94A3B8 !important; }
-        button[data-baseweb="tab"][aria-selected="true"] p { color: #2DD4BF !important; text-shadow: 0 0 8px rgba(45, 212, 191, 0.4); }
-        button[data-baseweb="tab"][aria-selected="true"] { border-bottom: 2px solid #2DD4BF !important; }
-        div[data-baseweb="tab-highlight"] { background-color: #2DD4BF !important; }
+        button[data-baseweb="tab"] p { color: #718096 !important; }
+        button[data-baseweb="tab"][aria-selected="true"] p { color: #0052CC !important; font-weight: 700 !important; }
+        button[data-baseweb="tab"][aria-selected="true"] { border-bottom: 2px solid #0066FF !important; }
+        div[data-baseweb="tab-highlight"] { background-color: #0066FF !important; }
     </style>
     """,
     unsafe_allow_html=True,
 )
-
 
 # ==============================================================================
 # 3. HELPER UTILITIES (Backend Execution, Normalization & Visualization)
@@ -362,7 +359,7 @@ def run_combination_analysis(drug_1: str, drug_2: str) -> None:
 
 
 def render_gene_pathway_impact_chart(df: pd.DataFrame, shap_col: str, top_n: int) -> plt.Figure:
-    """Render a full-width horizontal SHAP impact bar chart customized for dark mode."""
+    """Render a full-width horizontal SHAP impact bar chart customized for a crisp light mode."""
     plot_df = df.head(top_n).iloc[::-1].copy()
     labels = [
         f"{row['drug_name']} · {row['Gene Label']}  |  {row['biological_pathway']}"
@@ -370,14 +367,14 @@ def render_gene_pathway_impact_chart(df: pd.DataFrame, shap_col: str, top_n: int
     ]
     values = plot_df[shap_col].astype(float).tolist()
     
-    # Cyan for positive synergy, Muted slate for negative
-    colors = ["#2DD4BF" if v >= 0 else "#64748B" for v in values]
+    # Dark Neon Blue for positive synergy, Muted Slate Grey for negative
+    colors = ["#0066FF" if v >= 0 else "#94A3B8" for v in values]
 
     fig, ax = plt.subplots(figsize=(11.5, max(3.6, len(plot_df) * 0.43)), dpi=150)
     
-    # Set dark canvas backgrounds
-    fig.patch.set_facecolor("#0B1120")
-    ax.set_facecolor("#0B1120")
+    # Crisp white chart backgrounds to match the CSS cards
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FFFFFF")
 
     y_pos = range(len(labels))
     bars = ax.barh(y_pos, values, height=0.56, color=colors, edgecolor="none")
@@ -395,34 +392,34 @@ def render_gene_pathway_impact_chart(df: pd.DataFrame, shap_col: str, top_n: int
             va="center",
             ha=ha,
             fontsize=8.5,
-            color="#E2E8F0",  # Light text for the bar values
-            fontweight="600",
+            color="#1C1E21",  # Dark Charcoal for bar text
+            fontweight="700",
         )
 
-    ax.axvline(0, color="#475569", linewidth=1.2)
+    ax.axvline(0, color="#E2E8F0", linewidth=1.2)
     ax.set_yticks(list(y_pos))
-    ax.set_yticklabels(labels, fontsize=8.8, color="#CBD5E1")
+    ax.set_yticklabels(labels, fontsize=8.8, color="#1C1E21")
     ax.set_xlim(-max_abs * 1.25, max_abs * 1.25)
-    ax.set_xlabel("SHAP Impact on Symmetry-Averaged ZIP Score", fontsize=9, color="#94A3B8", labelpad=8)
+    ax.set_xlabel("SHAP Impact on Symmetry-Averaged ZIP Score", fontsize=9, color="#4A5568", labelpad=8)
     
     ax.set_title(
         f"Top {len(plot_df)} Gene-Level SHAP Contributions & Mapped Biological Pathways",
         fontsize=10.5,
-        fontweight="600",
-        color="#2DD4BF",  # Cyan title
+        fontweight="700",
+        color="#111315",
         loc="left",
         pad=12,
     )
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#334155")
-    ax.spines["bottom"].set_color("#334155")
-    ax.tick_params(axis="x", colors="#94A3B8", labelsize=8.5)
+    ax.spines["left"].set_color("#E2E8F0")
+    ax.spines["bottom"].set_color("#E2E8F0")
+    ax.tick_params(axis="x", colors="#4A5568", labelsize=8.5)
     ax.tick_params(axis="y", length=0)
     
-    # Cyan-tinted dashed grid lines
-    ax.grid(axis="x", linestyle="--", alpha=0.15, color="#06B6D4")
+    # Soft grid lines
+    ax.grid(axis="x", linestyle="--", alpha=0.6, color="#E2E8F0")
     ax.set_axisbelow(True)
 
     plt.tight_layout()
