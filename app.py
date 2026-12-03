@@ -610,7 +610,11 @@ if uploaded_file is not None:
 if "upload_success_msg" in st.session_state:
     st.success(st.session_state.pop("upload_success_msg"))
 # --- END NEW FILE UPLOAD CODE ---
-
+if st.button("🗑️ Clear Custom Drug Data"):
+    st.cache_data.clear()
+    for key in list(st.session_state.keys()):
+        del st.session_state[key]
+    st.rerun()
 try:
     available_drugs = load_drug_catalog()
 except Exception as exc:
