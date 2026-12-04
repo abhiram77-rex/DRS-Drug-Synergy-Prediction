@@ -618,7 +618,7 @@ margin-top: 0.25rem;
 <circle cx="297" cy="129" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
 
 <!-- Diagonal DNA Double Helix (Open Split Ends + Base-Pair Rungs) -->
-<g transform="translate(405, 215) rotate(28)">
+<g transform="translate(392, 215) rotate(28)">
 <!-- Base-Pair Rungs -->
 <g stroke-linecap="round" stroke-width="3.6">
 <line x1="-30" y1="-206" x2="18" y2="-206" stroke="#001A66" />
@@ -652,24 +652,23 @@ margin-top: 0.25rem;
 
 <!-- Lower-Right Chemical Ring & Substituents -->
 <g stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<polygon points="424,338 449,324 474,338 474,367 449,381 424,367" />
-<line x1="449" y1="330" x2="467" y2="341" stroke="#64748B" stroke-width="1.6" />
-<line x1="430" y1="364" x2="449" y2="375" stroke="#64748B" stroke-width="1.6" />
-<line x1="424" y1="338" x2="401" y2="325" />
-<line x1="424" y1="367" x2="400" y2="381" />
-<line x1="474" y1="338" x2="497" y2="322" />
-<line x1="497" y1="322" x2="497" y2="295" />
-<line x1="497" y1="322" x2="522" y2="332" />
-<line x1="474" y1="367" x2="499" y2="383" />
-<line x1="449" y1="381" x2="449" y2="408" />
+<polygon points="434,348 459,334 484,348 484,377 459,391 434,377" />
+<line x1="459" y1="340" x2="477" y2="351" stroke="#64748B" stroke-width="1.6" />
+<line x1="440" y1="374" x2="459" y2="385" stroke="#64748B" stroke-width="1.6" />
+<line x1="434" y1="348" x2="411" y2="335" />
+<line x1="434" y1="377" x2="410" y2="391" />
+<line x1="484" y1="348" x2="507" y2="332" />
+<line x1="507" y1="332" x2="507" y2="305" />
+<line x1="507" y1="332" x2="532" y2="342" />
+<line x1="484" y1="377" x2="509" y2="393" />
+<line x1="459" y1="391" x2="459" y2="418" />
 </g>
-<circle cx="401" cy="325" r="5" fill="#475569" />
-<circle cx="400" cy="381" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="497" cy="295" r="5.5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
-<circle cx="522" cy="332" r="5" fill="#0033CC" />
-<circle cx="499" cy="383" r="5.5" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
-<circle cx="449" cy="408" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="408" cy="421" r="5.5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="411" cy="335" r="5" fill="#475569" />
+<circle cx="410" cy="391" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="507" cy="305" r="5.5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+<circle cx="532" cy="342" r="5" fill="#0033CC" />
+<circle cx="509" cy="393" r="5.5" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
+<circle cx="459" cy="418" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
 </svg>
 
 <div style="position: relative; z-index: 1; max-width: 58%;">
