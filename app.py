@@ -540,7 +540,6 @@ def render_clean_html_table(headers: list[str], rows_html: list[str]) -> str:
 st.session_state.setdefault("entered_app", False)
 
 if not st.session_state["entered_app"]:
-    # Render the Crisp White Hero Card
     st.markdown("""
 <style>
 .block-container { max-width: 1100px !important; padding-top: 4rem !important; }
@@ -577,8 +576,8 @@ letter-spacing: -0.02em;
 font-size: 1.15rem;
 color: #4A5568;
 line-height: 1.6;
-margin-bottom: 1rem;
-max-width: 85%;
+margin-bottom: 1.5rem;
+max-width: 90%;
 }
 .hero-group {
 font-size: 0.85rem;
@@ -590,19 +589,51 @@ margin-top: 0.5rem;
 </style>
 
 <div class="hero-card">
-<svg width="400" height="500" viewBox="0 0 400 500" style="position: absolute; right: -30px; top: -30px; opacity: 0.15; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
-<path d="M100 100 L250 150 L350 50 L300 250 L450 300 L250 400 L150 250 Z" fill="none" stroke="#0033CC" stroke-width="2"/>
-<circle cx="100" cy="100" r="8" fill="#001A66"/>
-<circle cx="250" cy="150" r="12" fill="#0033CC"/>
-<circle cx="350" cy="50" r="6" fill="#001A66"/>
-<circle cx="300" cy="250" r="10" fill="#0033CC"/>
-<circle cx="450" cy="300" r="8" fill="#001A66"/>
-<circle cx="250" cy="400" r="14" fill="#0033CC"/>
-<circle cx="150" cy="250" r="9" fill="#001A66"/>
-<path d="M250 150 L300 250 L150 250 Z" fill="none" stroke="#001A66" stroke-width="1" opacity="0.5"/>
-<path d="M300 250 L250 400 M350 50 L450 300" fill="none" stroke="#0033CC" stroke-width="1" stroke-dasharray="4 4"/>
-<polygon points="150,50 170,60 170,80 150,90 130,80 130,60" fill="none" stroke="#001A66" stroke-width="2"/>
-<polygon points="350,350 370,360 370,380 350,390 330,380 330,360" fill="none" stroke="#0033CC" stroke-width="2"/>
+<svg width="460" height="480" viewBox="0 0 460 480" style="position: absolute; right: -10px; top: -10px; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
+<!-- Molecular Network Edges (Dark Neon Blue & Slate) -->
+<line x1="250" y1="60" x2="340" y2="130" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
+<line x1="340" y1="130" x2="420" y2="55" stroke="#0033CC" stroke-width="1.2" opacity="0.6" />
+<line x1="340" y1="130" x2="290" y2="210" stroke="#475569" stroke-width="1.1" opacity="0.55" />
+<line x1="340" y1="130" x2="395" y2="205" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
+<line x1="420" y1="55" x2="395" y2="205" stroke="#475569" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
+<line x1="290" y1="210" x2="395" y2="205" stroke="#0033CC" stroke-width="1.1" opacity="0.55" />
+<line x1="290" y1="210" x2="235" y2="295" stroke="#001A66" stroke-width="1.2" opacity="0.6" />
+<line x1="290" y1="210" x2="345" y2="315" stroke="#475569" stroke-width="1.1" opacity="0.55" />
+<line x1="395" y1="205" x2="345" y2="315" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
+<line x1="395" y1="205" x2="445" y2="285" stroke="#0033CC" stroke-width="1.1" opacity="0.55" />
+<line x1="235" y1="295" x2="345" y2="315" stroke="#0033CC" stroke-width="1.2" opacity="0.6" />
+<line x1="235" y1="295" x2="275" y2="410" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
+<line x1="345" y1="315" x2="275" y2="410" stroke="#475569" stroke-width="1.1" opacity="0.55" />
+<line x1="345" y1="315" x2="415" y2="395" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
+<line x1="275" y1="410" x2="415" y2="395" stroke="#0033CC" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.55" />
+<line x1="415" y1="395" x2="450" y2="465" stroke="#475569" stroke-width="1.1" opacity="0.5" />
+
+<!-- Hexagonal Rings -->
+<polygon points="315,25 337,37 337,62 315,74 293,62 293,37" fill="none" stroke="#475569" stroke-width="1.2" opacity="0.65" />
+<polygon points="420,335 442,347 442,372 420,384 398,372 398,347" fill="none" stroke="#0033CC" stroke-width="1.2" opacity="0.65" />
+
+<!-- Molecular Nodes -->
+<circle cx="250" cy="60" r="6" fill="#0033CC" />
+<circle cx="340" cy="130" r="8" fill="#001A66" />
+<circle cx="420" cy="55" r="5" fill="#475569" />
+<circle cx="290" cy="210" r="6.5" fill="#475569" />
+<circle cx="395" cy="205" r="7.5" fill="#0033CC" />
+<circle cx="235" cy="295" r="5.5" fill="#001A66" />
+<circle cx="345" cy="315" r="8" fill="#001A66" />
+<circle cx="445" cy="285" r="5" fill="#475569" />
+<circle cx="275" cy="410" r="7" fill="#0033CC" />
+<circle cx="415" cy="395" r="6" fill="#001A66" />
+<circle cx="450" cy="465" r="4.5" fill="#475569" />
+
+<!-- Scattered Micro-Dots -->
+<circle cx="215" cy="145" r="2.5" fill="#001A66" opacity="0.7" />
+<circle cx="375" cy="80" r="2.5" fill="#0033CC" opacity="0.65" />
+<circle cx="210" cy="235" r="2" fill="#475569" opacity="0.6" />
+<circle cx="435" cy="150" r="2.5" fill="#001A66" opacity="0.7" />
+<circle cx="310" cy="265" r="2" fill="#0033CC" opacity="0.65" />
+<circle cx="215" cy="365" r="2.5" fill="#475569" opacity="0.6" />
+<circle cx="375" cy="445" r="2.5" fill="#0033CC" opacity="0.65" />
+<circle cx="195" cy="440" r="2" fill="#001A66" opacity="0.6" />
 </svg>
 
 <div style="position: relative; z-index: 1; max-width: 70%;">
@@ -613,15 +644,13 @@ margin-top: 0.5rem;
 </div>
 </div>
 """, unsafe_allow_html=True)
-    
-    # Action Buttons (Rendered securely in Streamlit to trigger the state change)
-    btn_col1, _ = st.columns([1, 3.5])
+
+    btn_col1, _ = st.columns([1.1, 4])
     with btn_col1:
-        if st.button("Enter Platform ↗", type="primary", use_container_width=True):
+        if st.button("Enter Platform", type="primary", use_container_width=True):
             st.session_state["entered_app"] = True
             st.rerun()
 
-    # Halt script execution here so the rest of the app doesn't load yet
     st.stop()
 # ==============================================================================
 # 4. HOME OVERVIEW SECTION
