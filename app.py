@@ -630,40 +630,34 @@ margin-top: 0.25rem;
 <circle cx="337" cy="102" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
 <circle cx="297" cy="129" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
 
-<!-- Diagonal Double Helix (Rotated +28 deg so top sweeps upper-right & bottom sweeps lower-left) -->
+<!-- Diagonal Double Helix (Symmetric Half-Waves + Aligned Base-Pair Rungs) -->
 <g transform="translate(405, 215) rotate(28)">
-<!-- Base-Pair Rungs Connecting Strand A & Strand B -->
 <g stroke-linecap="round" stroke-width="3.6">
-<line x1="-38" y1="-215" x2="38" y2="-215" stroke="#001A66" />
-<line x1="-45" y1="-197" x2="45" y2="-197" stroke="#64748B" />
-<line x1="-46" y1="-179" x2="46" y2="-179" stroke="#0033CC" />
-<line x1="-41" y1="-161" x2="41" y2="-161" stroke="#64748B" />
-<line x1="-31" y1="-143" x2="31" y2="-143" stroke="#001A66" />
-<line x1="-17" y1="-125" x2="17" y2="-125" stroke="#64748B" />
-<line x1="17" y1="-92" x2="-17" y2="-92" stroke="#0033CC" />
-<line x1="31" y1="-74" x2="-31" y2="-74" stroke="#64748B" />
-<line x1="41" y1="-56" x2="-41" y2="-56" stroke="#001A66" />
-<line x1="46" y1="-38" x2="-46" y2="-38" stroke="#64748B" />
-<line x1="45" y1="-20" x2="-45" y2="-20" stroke="#0033CC" />
-<line x1="38" y1="18" x2="-38" y2="18" stroke="#64748B" />
-<line x1="25" y1="36" x2="-25" y2="36" stroke="#001A66" />
-<line x1="8" y1="54" x2="-8" y2="54" stroke="#64748B" />
-<line x1="-25" y1="90" x2="25" y2="90" stroke="#0033CC" />
-<line x1="-38" y1="108" x2="38" y2="108" stroke="#64748B" />
-<line x1="-45" y1="126" x2="45" y2="126" stroke="#001A66" />
-<line x1="-46" y1="144" x2="46" y2="144" stroke="#64748B" />
-<line x1="-41" y1="162" x2="41" y2="162" stroke="#0033CC" />
-<line x1="-31" y1="180" x2="31" y2="180" stroke="#64748B" />
-<line x1="-17" y1="198" x2="17" y2="198" stroke="#001A66" />
+<line x1="-28" y1="-194" x2="28" y2="-194" stroke="#64748B" />
+<line x1="-40" y1="-172.5" x2="40" y2="-172.5" stroke="#0033CC" />
+<line x1="-28" y1="-151" x2="28" y2="-151" stroke="#64748B" />
+<line x1="15" y1="-92" x2="-15" y2="-92" stroke="#001A66" />
+<line x1="34" y1="-74" x2="-34" y2="-74" stroke="#64748B" />
+<line x1="40" y1="-57.5" x2="-40" y2="-57.5" stroke="#0033CC" />
+<line x1="30" y1="-38" x2="-30" y2="-38" stroke="#64748B" />
+<line x1="12" y1="-20" x2="-12" y2="-20" stroke="#001A66" />
+<line x1="-12" y1="20" x2="12" y2="20" stroke="#0033CC" />
+<line x1="-30" y1="38" x2="30" y2="38" stroke="#64748B" />
+<line x1="-40" y1="57.5" x2="40" y2="57.5" stroke="#001A66" />
+<line x1="-34" y1="74" x2="34" y2="74" stroke="#64748B" />
+<line x1="-15" y1="92" x2="15" y2="92" stroke="#0033CC" />
+<line x1="28" y1="151" x2="-28" y2="151" stroke="#64748B" />
+<line x1="40" y1="172.5" x2="-40" y2="172.5" stroke="#001A66" />
+<line x1="28" y1="194" x2="-28" y2="194" stroke="#64748B" />
 </g>
 
 <!-- Strand A Backbone -->
-<path d="M -29 -235 C -46 -210, -48 -158, -20 -128 C 12 -92, 46 -60, 46 0 C 46 60, 12 92, -20 128 C -48 158, -46 210, -29 235" fill="none" stroke="url(#helixStrandA)" stroke-width="7.2" stroke-linecap="round" />
-<path d="M -29 -235 C -46 -210, -48 -158, -20 -128 C 12 -92, 46 -60, 46 0 C 46 60, 12 92, -20 128 C -48 158, -46 210, -29 235" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+<path d="M 0 -230 C 0 -194, -42 -194, -42 -172.5 C -42 -151, 0 -151, 0 -115 C 0 -79, 42 -79, 42 -57.5 C 42 -36, 0 -36, 0 0 C 0 36, -42 36, -42 57.5 C -42 79, 0 79, 0 115 C 0 151, 42 151, 42 172.5 C 42 194, 0 194, 0 230" fill="none" stroke="url(#helixStrandA)" stroke-width="7.2" stroke-linecap="round" />
+<path d="M 0 -230 C 0 -194, -42 -194, -42 -172.5 C -42 -151, 0 -151, 0 -115 C 0 -79, 42 -79, 42 -57.5 C 42 -36, 0 -36, 0 0 C 0 36, -42 36, -42 57.5 C -42 79, 0 79, 0 115 C 0 151, 42 151, 42 172.5 C 42 194, 0 194, 0 230" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
 
 <!-- Strand B Backbone -->
-<path d="M 29 -235 C 46 -210, 48 -158, 20 -128 C -12 -92, -46 -60, -46 0 C -46 60, -12 92, 20 128 C 48 158, 46 210, 29 235" fill="none" stroke="url(#helixStrandB)" stroke-width="7.2" stroke-linecap="round" />
-<path d="M 29 -235 C 46 -210, 48 -158, 20 -128 C -12 -92, -46 -60, -46 0 C -46 60, -12 92, 20 128 C 48 158, 46 210, 29 235" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+<path d="M 0 -230 C 0 -194, 42 -194, 42 -172.5 C 42 -151, 0 -151, 0 -115 C 0 -79, -42 -79, -42 -57.5 C -42 -36, 0 -36, 0 0 C 0 36, 42 36, 42 57.5 C 42 79, 0 79, 0 115 C 0 151, -42 151, -42 172.5 C -42 194, 0 194, 0 230" fill="none" stroke="url(#helixStrandB)" stroke-width="7.2" stroke-linecap="round" />
+<path d="M 0 -230 C 0 -194, 42 -194, 42 -172.5 C 42 -151, 0 -151, 0 -115 C 0 -79, -42 -79, -42 -57.5 C -42 -36, 0 -36, 0 0 C 0 36, 42 36, 42 57.5 C 42 79, 0 79, 0 115 C 0 151, -42 151, -42 172.5 C -42 194, 0 194, 0 230" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
 </g>
 
 <!-- Lower-Right Chemical Ring & Substituents -->
