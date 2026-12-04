@@ -75,7 +75,11 @@ def align_reverse_shap(reverse_shap: np.ndarray) -> np.ndarray:
     return reverse_shap[partner_idx]
 
 
-def explain_synergy(drug1: str, drug2: str) -> SynergyExplanation:
+def explain_synergy(
+    drug1: str,
+    drug2: str,
+    custom_df: pd.DataFrame | None = None,
+) -> SynergyExplanation:
     """
     Symmetry-averaged SHAP explanation for a drug pair.
 
@@ -84,7 +88,7 @@ def explain_synergy(drug1: str, drug2: str) -> SynergyExplanation:
     base_value + shap_values.sum() equals predict_synergy(drug1, drug2).
     """
     explainer = get_explainer()
-    fwd_df, rev_df = build_pair_vectors(drug1, drug2)
+    fwd_df, rev_df = build_pair_vectors(drug1, drug2, custom_df=custom_df)
 
     forward_shap = np.asarray(explainer.shap_values(fwd_df)).reshape(-1)
     reverse_shap = np.asarray(explainer.shap_values(rev_df)).reshape(-1)
@@ -99,7 +103,12 @@ def explain_synergy(drug1: str, drug2: str) -> SynergyExplanation:
     )
 
 
-def get_top_features(drug1: str, drug2: str, n: int = 10) -> pd.DataFrame:
+def get_top_features(
+    drug1: str,
+    drug2: str,
+    n: int = 10,
+    custom_df: pd.DataFrame | None = None,
+) -> pd.DataFrame:
     """
     The n features with the largest |SHAP| for a drug pair, as a table ready
     for st.dataframe / charts. Columns:
@@ -110,7 +119,11 @@ def get_top_features(drug1: str, drug2: str, n: int = 10) -> pd.DataFrame:
     if not isinstance(n, int) or n < 1:
         raise ValueError("n must be a positive whole number.")
 
-    _, shap_vals, feature_vals, names = explain_synergy(drug1, drug2)
+    _, shap_vals, feature_vals, names = explain_synergy(
+        drug1,
+        drug2,
+        custom_df=custom_df,
+    )
     top = np.argsort(np.abs(shap_vals))[::-1][:n]
 
     rows = []

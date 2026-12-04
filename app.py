@@ -417,9 +417,10 @@ def normalize_features_df(df: pd.DataFrame) -> tuple[pd.DataFrame, str]:
 
 def run_combination_analysis(drug_1: str, drug_2: str) -> None:
     """Execute live XGBoost inference + SHAP extraction and append to session comparison log."""
-    raw_pred = predict_synergy(drug_1, drug_2)
+    custom_df = st.session_state.get("custom_drugs_df")
+    raw_pred = predict_synergy(drug_1, drug_2, custom_df=custom_df)
     zip_score = extract_zip_score(raw_pred)
-    raw_features_df = get_top_features(drug_1, drug_2)
+    raw_features_df = get_top_features(drug_1, drug_2, custom_df=custom_df)
     norm_df, shap_col = normalize_features_df(raw_features_df)
 
     st.session_state["drs_analysis"] = {
@@ -878,7 +879,11 @@ else:
             plt.close(impact_fig)
 
             try:
-                backend_fig = explain_synergy(d1, d2)
+                backend_fig = explain_synergy(
+            d1,
+            d2,
+            custom_df=st.session_state.get("custom_drugs_df"),
+        )
                 if isinstance(backend_fig, plt.Figure):
                     with st.expander("Model Waterfall Attribution (`explain_synergy`)"):
                         st.pyplot(backend_fig, width="stretch")
