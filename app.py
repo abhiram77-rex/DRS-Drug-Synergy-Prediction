@@ -541,96 +541,96 @@ def render_clean_html_table(headers: list[str], rows_html: list[str]) -> str:
 st.session_state.setdefault("entered_app", False)
 
 if not st.session_state["entered_app"]:
-    # Render the Crisp White Hero Card
+# Render the Crisp White Hero Card
     st.markdown("""
-        <style>
-            .block-container { max-width: 1100px !important; padding-top: 4rem !important; }
-            .hero-card {
-                background-color: #FFFFFF;
-                border-radius: 20px;
-                padding: 4rem;
-                box-shadow: 0 20px 40px rgba(0,0,0,0.04);
-                position: relative;
-                overflow: hidden;
-                border: 1px solid #E2E8F0;
-                margin-bottom: 2rem;
-            }
-            .hero-badge {
-                background-color: #001A66;
-                color: #FFFFFF;
-                font-size: 0.75rem;
-                font-weight: 700;
-                padding: 6px 14px;
-                border-radius: 20px;
-                display: inline-block;
-                margin-bottom: 1.5rem;
-                letter-spacing: 0.05em;
-            }
-            .hero-title {
-                font-size: 3.5rem;
-                color: #001A66;
-                font-weight: 800;
-                line-height: 1.1;
-                margin-bottom: 1.2rem;
-                letter-spacing: -0.02em;
-            }
-            .hero-subtitle {
-                font-size: 1.15rem;
-                color: #4A5568;
-                line-height: 1.6;
-                margin-bottom: 2.5rem;
-                max-width: 85%;
-            }
-            .hero-stats {
-                display: flex;
-                gap: 3.5rem;
-                border-top: 1px solid #E2E8F0;
-                border-bottom: 1px solid #E2E8F0;
-                padding: 1.5rem 0;
-            }
-            .stat-box .stat-val { font-size: 1.5rem; font-weight: 800; color: #0033CC; }
-            .stat-box .stat-lbl { font-size: 0.8rem; color: #718096; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-top: 0.2rem;}
-        </style>
-        
-        <div class="hero-card">
-            <!-- Inline SVG: Abstract Molecular Network Graphics -->
-            <svg width="400" height="500" viewBox="0 0 400 500" style="position: absolute; right: -30px; top: -30px; opacity: 0.15; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
-                <path d="M100 100 L250 150 L350 50 L300 250 L450 300 L250 400 L150 250 Z" fill="none" stroke="#0033CC" stroke-width="2"/>
-                <circle cx="100" cy="100" r="8" fill="#001A66"/>
-                <circle cx="250" cy="150" r="12" fill="#0033CC"/>
-                <circle cx="350" cy="50" r="6" fill="#001A66"/>
-                <circle cx="300" cy="250" r="10" fill="#0033CC"/>
-                <circle cx="450" cy="300" r="8" fill="#001A66"/>
-                <circle cx="250" cy="400" r="14" fill="#0033CC"/>
-                <circle cx="150" cy="250" r="9" fill="#001A66"/>
-                <path d="M250 150 L300 250 L150 250 Z" fill="none" stroke="#001A66" stroke-width="1" opacity="0.5"/>
-                <path d="M300 250 L250 400 M350 50 L450 300" fill="none" stroke="#0033CC" stroke-width="1" stroke-dasharray="4 4"/>
-                <polygon points="150,50 170,60 170,80 150,90 130,80 130,60" fill="none" stroke="#001A66" stroke-width="2"/>
-                <polygon points="350,350 370,360 370,380 350,390 330,380 330,360" fill="none" stroke="#0033CC" stroke-width="2"/>
-            </svg>
+<style>
+    .block-container { max-width: 1100px !important; padding-top: 4rem !important; }
+    .hero-card {
+        background-color: #FFFFFF;
+        border-radius: 20px;
+        padding: 4rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #E2E8F0;
+        margin-bottom: 2rem;
+    }
+    .hero-badge {
+        background-color: #001A66;
+        color: #FFFFFF;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.05em;
+    }
+    .hero-title {
+        font-size: 3.5rem;
+        color: #001A66;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1.2rem;
+        letter-spacing: -0.02em;
+    }
+    .hero-subtitle {
+        font-size: 1.15rem;
+        color: #4A5568;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+        max-width: 85%;
+    }
+    .hero-stats {
+        display: flex;
+        gap: 3.5rem;
+        border-top: 1px solid #E2E8F0;
+        border-bottom: 1px solid #E2E8F0;
+        padding: 1.5rem 0;
+    }
+    .stat-box .stat-val { font-size: 1.5rem; font-weight: 800; color: #0033CC; }
+    .stat-box .stat-lbl { font-size: 0.8rem; color: #718096; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-top: 0.2rem;}
+</style>
 
-            <div style="position: relative; z-index: 1; max-width: 70%;">
-                <div class="hero-badge">COMPUTATIONAL ONCOLOGY · EXPLAINABLE AI PLATFORM</div>
-                <h1 class="hero-title">Drug Synergy<br>Prediction (DRS)</h1>
-                <p class="hero-subtitle">Predicting combinatorial anticancer drug synergy. Leverage LINCS L1000 gene expression and SHAP pathway attribution to discover optimal therapy combinations with explainable AI.</p>
-                
-                <div class="hero-stats">
-                    <div class="stat-box">
-                        <div class="stat-val">12,328</div>
-                        <div class="stat-lbl">LINCS Genes</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-val">Symmetry-Averaged</div>
-                        <div class="stat-lbl">ZIP Scoring</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-val">Gene-to-Pathway</div>
-                        <div class="stat-lbl">SHAP Attribution</div>
-                    </div>
-                </div>
+<div class="hero-card">
+    <!-- Inline SVG: Abstract Molecular Network Graphics -->
+    <svg width="400" height="500" viewBox="0 0 400 500" style="position: absolute; right: -30px; top: -30px; opacity: 0.15; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 100 L250 150 L350 50 L300 250 L450 300 L250 400 L150 250 Z" fill="none" stroke="#0033CC" stroke-width="2"/>
+        <circle cx="100" cy="100" r="8" fill="#001A66"/>
+        <circle cx="250" cy="150" r="12" fill="#0033CC"/>
+        <circle cx="350" cy="50" r="6" fill="#001A66"/>
+        <circle cx="300" cy="250" r="10" fill="#0033CC"/>
+        <circle cx="450" cy="300" r="8" fill="#001A66"/>
+        <circle cx="250" cy="400" r="14" fill="#0033CC"/>
+        <circle cx="150" cy="250" r="9" fill="#001A66"/>
+        <path d="M250 150 L300 250 L150 250 Z" fill="none" stroke="#001A66" stroke-width="1" opacity="0.5"/>
+        <path d="M300 250 L250 400 M350 50 L450 300" fill="none" stroke="#0033CC" stroke-width="1" stroke-dasharray="4 4"/>
+        <polygon points="150,50 170,60 170,80 150,90 130,80 130,60" fill="none" stroke="#001A66" stroke-width="2"/>
+        <polygon points="350,350 370,360 370,380 350,390 330,380 330,360" fill="none" stroke="#0033CC" stroke-width="2"/>
+    </svg>
+
+    <div style="position: relative; z-index: 1; max-width: 70%;">
+        <div class="hero-badge">COMPUTATIONAL ONCOLOGY · EXPLAINABLE AI PLATFORM</div>
+        <h1 class="hero-title">Drug Synergy<br>Prediction (DRS)</h1>
+        <p class="hero-subtitle">Predicting combinatorial anticancer drug synergy. Leverage LINCS L1000 gene expression and SHAP pathway attribution to discover optimal therapy combinations with explainable AI.</p>
+        
+        <div class="hero-stats">
+            <div class="stat-box">
+                <div class="stat-val">12,328</div>
+                <div class="stat-lbl">LINCS Genes</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">Symmetry-Averaged</div>
+                <div class="stat-lbl">ZIP Scoring</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">Gene-to-Pathway</div>
+                <div class="stat-lbl">SHAP Attribution</div>
             </div>
         </div>
-    """, unsafe_allow_html=True)
+    </div>
+</div>
+""", unsafe_allow_html=True)
     
     # Action Buttons (Rendered securely in Streamlit to trigger the state change)
     btn_col1, btn_col2, _ = st.columns([1, 1.25, 2.5])
