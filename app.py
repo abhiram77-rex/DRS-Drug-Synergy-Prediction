@@ -607,31 +607,31 @@ margin-top: 0.25rem;
 
 <!-- Upper-Left Chemical Ring & Substituents -->
 <g stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<polygon points="184,88 211,72 238,88 238,119 211,135 184,119" />
-<line x1="211" y1="79" x2="231" y2="91" stroke="#64748B" stroke-width="1.6" />
-<line x1="191" y1="115" x2="211" y2="127" stroke="#64748B" stroke-width="1.6" />
-<line x1="232" y1="115" x2="232" y2="93" stroke="#64748B" stroke-width="1.6" />
-<line x1="184" y1="88" x2="159" y2="75" />
-<line x1="184" y1="119" x2="158" y2="134" />
-<line x1="211" y1="135" x2="211" y2="162" />
-<line x1="238" y1="88" x2="259" y2="69" />
-<line x1="259" y1="69" x2="259" y2="36" />
-<line x1="259" y1="69" x2="284" y2="80" />
-<line x1="284" y1="80" x2="305" y2="60" />
-<line x1="284" y1="80" x2="305" y2="104" />
-<line x1="238" y1="119" x2="265" y2="131" />
+<polygon points="216,86 243,70 270,86 270,117 243,133 216,117" />
+<line x1="243" y1="77" x2="263" y2="89" stroke="#64748B" stroke-width="1.6" />
+<line x1="223" y1="113" x2="243" y2="125" stroke="#64748B" stroke-width="1.6" />
+<line x1="264" y1="113" x2="264" y2="91" stroke="#64748B" stroke-width="1.6" />
+<line x1="216" y1="86" x2="191" y2="73" />
+<line x1="216" y1="117" x2="190" y2="132" />
+<line x1="243" y1="133" x2="243" y2="160" />
+<line x1="270" y1="86" x2="291" y2="67" />
+<line x1="291" y1="67" x2="291" y2="34" />
+<line x1="291" y1="67" x2="316" y2="78" />
+<line x1="316" y1="78" x2="337" y2="58" />
+<line x1="316" y1="78" x2="337" y2="102" />
+<line x1="270" y1="117" x2="297" y2="129" />
 </g>
-<circle cx="159" cy="75" r="5.5" fill="#475569" />
-<circle cx="158" cy="134" r="5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="211" cy="162" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="259" cy="69" r="6.5" fill="#001A66" />
-<circle cx="259" cy="36" r="5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
-<circle cx="305" cy="60" r="4.5" fill="#334155" />
-<circle cx="305" cy="104" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="265" cy="131" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
+<circle cx="191" cy="73" r="5.5" fill="#475569" />
+<circle cx="190" cy="132" r="5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="243" cy="160" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="291" cy="67" r="6.5" fill="#001A66" />
+<circle cx="291" cy="34" r="5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+<circle cx="337" cy="58" r="4.5" fill="#334155" />
+<circle cx="337" cy="102" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="297" cy="129" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
 
-<!-- Diagonal Double Helix (Centered at 375, 215 and rotated -28 deg) -->
-<g transform="translate(375, 215) rotate(-28)">
+<!-- Diagonal Double Helix (Rotated +28 deg so top sweeps upper-right & bottom sweeps lower-left) -->
+<g transform="translate(405, 215) rotate(28)">
 <!-- Base-Pair Rungs Connecting Strand A & Strand B -->
 <g stroke-linecap="round" stroke-width="3.6">
 <line x1="-38" y1="-215" x2="38" y2="-215" stroke="#001A66" />
