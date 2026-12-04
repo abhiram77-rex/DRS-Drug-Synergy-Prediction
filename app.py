@@ -535,117 +535,163 @@ def render_clean_html_table(headers: list[str], rows_html: list[str]) -> str:
     """
 
 # ==============================================================================
-# 3.5. HERO LANDING SCREEN (Dark Neon Blue Theme)
+# 3.5. HERO LANDING SCREEN (Helix & Chemical Structure Theme)
 # ==============================================================================
 st.session_state.setdefault("entered_app", False)
 
 if not st.session_state["entered_app"]:
     st.markdown("""
 <style>
-.block-container { max-width: 1100px !important; padding-top: 4rem !important; }
+.block-container { max-width: 1120px !important; padding-top: 3.5rem !important; }
 .hero-card {
 background-color: #FFFFFF;
-border-radius: 20px;
-padding: 4rem;
-box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+border-radius: 18px;
+padding: 3.75rem 4rem;
+box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
 position: relative;
 overflow: hidden;
 border: 1px solid #E2E8F0;
-margin-bottom: 2rem;
+margin-bottom: 1.75rem;
+min-height: 410px;
 }
 .hero-badge {
 background-color: #001A66;
 color: #FFFFFF !important;
-font-size: 0.75rem;
+font-size: 0.72rem;
 font-weight: 700;
-padding: 6px 14px;
-border-radius: 20px;
+padding: 7px 16px;
+border-radius: 999px;
 display: inline-block;
-margin-bottom: 1.5rem;
-letter-spacing: 0.05em;
+margin-bottom: 1.35rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
 }
 .hero-title {
-font-size: 3.5rem;
-color: #001A66;
+font-size: 3.35rem;
+color: #111827 !important;
 font-weight: 800;
-line-height: 1.1;
-margin-bottom: 1.2rem;
-letter-spacing: -0.02em;
+line-height: 1.08;
+margin: 0 0 1.15rem 0;
+letter-spacing: -0.025em;
 }
 .hero-subtitle {
-font-size: 1.15rem;
-color: #4A5568;
-line-height: 1.6;
-margin-bottom: 1.5rem;
-max-width: 90%;
+font-size: 1.08rem;
+color: #334155 !important;
+line-height: 1.58;
+margin: 0 0 1.25rem 0;
+max-width: 95%;
 }
 .hero-group {
-font-size: 0.85rem;
+font-size: 0.9rem;
 font-weight: 700;
-letter-spacing: 0.1em;
+letter-spacing: 0.08em;
 color: #0033CC !important;
-margin-top: 0.5rem;
+margin-top: 0.25rem;
 }
 </style>
 
 <div class="hero-card">
-<svg width="460" height="480" viewBox="0 0 460 480" style="position: absolute; right: -10px; top: -10px; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
-<!-- Molecular Network Edges (Dark Neon Blue & Slate) -->
-<line x1="250" y1="60" x2="340" y2="130" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
-<line x1="340" y1="130" x2="420" y2="55" stroke="#0033CC" stroke-width="1.2" opacity="0.6" />
-<line x1="340" y1="130" x2="290" y2="210" stroke="#475569" stroke-width="1.1" opacity="0.55" />
-<line x1="340" y1="130" x2="395" y2="205" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
-<line x1="420" y1="55" x2="395" y2="205" stroke="#475569" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
-<line x1="290" y1="210" x2="395" y2="205" stroke="#0033CC" stroke-width="1.1" opacity="0.55" />
-<line x1="290" y1="210" x2="235" y2="295" stroke="#001A66" stroke-width="1.2" opacity="0.6" />
-<line x1="290" y1="210" x2="345" y2="315" stroke="#475569" stroke-width="1.1" opacity="0.55" />
-<line x1="395" y1="205" x2="345" y2="315" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
-<line x1="395" y1="205" x2="445" y2="285" stroke="#0033CC" stroke-width="1.1" opacity="0.55" />
-<line x1="235" y1="295" x2="345" y2="315" stroke="#0033CC" stroke-width="1.2" opacity="0.6" />
-<line x1="235" y1="295" x2="275" y2="410" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
-<line x1="345" y1="315" x2="275" y2="410" stroke="#475569" stroke-width="1.1" opacity="0.55" />
-<line x1="345" y1="315" x2="415" y2="395" stroke="#001A66" stroke-width="1.2" opacity="0.65" />
-<line x1="275" y1="410" x2="415" y2="395" stroke="#0033CC" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.55" />
-<line x1="415" y1="395" x2="450" y2="465" stroke="#475569" stroke-width="1.1" opacity="0.5" />
+<svg width="540" height="440" viewBox="0 0 540 440" style="position: absolute; right: 0; top: 0; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="helixStrandA" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#001A66" />
+<stop offset="55%" stop-color="#0033CC" />
+<stop offset="100%" stop-color="#001A66" />
+</linearGradient>
+<linearGradient id="helixStrandB" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#0033CC" />
+<stop offset="50%" stop-color="#1E3A8A" />
+<stop offset="100%" stop-color="#001A66" />
+</linearGradient>
+</defs>
 
-<!-- Hexagonal Rings -->
-<polygon points="315,25 337,37 337,62 315,74 293,62 293,37" fill="none" stroke="#475569" stroke-width="1.2" opacity="0.65" />
-<polygon points="420,335 442,347 442,372 420,384 398,372 398,347" fill="none" stroke="#0033CC" stroke-width="1.2" opacity="0.65" />
+<!-- Upper-Left Chemical Ring & Substituents -->
+<g stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<polygon points="245,105 274,88 303,105 303,139 274,156 245,139" />
+<line x1="274" y1="95" x2="296" y2="108" stroke="#64748B" stroke-width="1.6" />
+<line x1="252" y1="135" x2="274" y2="148" stroke="#64748B" stroke-width="1.6" />
+<line x1="297" y1="135" x2="297" y2="110" stroke="#64748B" stroke-width="1.6" />
+<line x1="245" y1="105" x2="218" y2="92" />
+<line x1="245" y1="139" x2="216" y2="154" />
+<line x1="274" y1="156" x2="274" y2="186" />
+<line x1="303" y1="105" x2="326" y2="84" />
+<line x1="326" y1="84" x2="326" y2="48" />
+<line x1="326" y1="84" x2="354" y2="96" />
+<line x1="354" y1="96" x2="378" y2="74" />
+<line x1="354" y1="96" x2="376" y2="122" />
+<line x1="303" y1="139" x2="334" y2="152" />
+</g>
+<circle cx="218" cy="92" r="5.5" fill="#475569" />
+<circle cx="216" cy="154" r="5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="274" cy="186" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="326" cy="84" r="6.5" fill="#001A66" />
+<circle cx="326" cy="48" r="5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+<circle cx="378" cy="74" r="4.5" fill="#334155" />
+<circle cx="376" cy="122" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="334" cy="152" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
 
-<!-- Molecular Nodes -->
-<circle cx="250" cy="60" r="6" fill="#0033CC" />
-<circle cx="340" cy="130" r="8" fill="#001A66" />
-<circle cx="420" cy="55" r="5" fill="#475569" />
-<circle cx="290" cy="210" r="6.5" fill="#475569" />
-<circle cx="395" cy="205" r="7.5" fill="#0033CC" />
-<circle cx="235" cy="295" r="5.5" fill="#001A66" />
-<circle cx="345" cy="315" r="8" fill="#001A66" />
-<circle cx="445" cy="285" r="5" fill="#475569" />
-<circle cx="275" cy="410" r="7" fill="#0033CC" />
-<circle cx="415" cy="395" r="6" fill="#001A66" />
-<circle cx="450" cy="465" r="4.5" fill="#475569" />
+<!-- Diagonal Double Helix Rungs (Alternating Navy & Slate) -->
+<g stroke-linecap="round">
+<line x1="454" y1="22" x2="492" y2="54" stroke="#001A66" stroke-width="4" />
+<line x1="468" y1="8" x2="508" y2="40" stroke="#64748B" stroke-width="4" />
+<line x1="484" y1="-4" x2="524" y2="26" stroke="#0033CC" stroke-width="4" />
+<line x1="418" y1="84" x2="454" y2="116" stroke="#001A66" stroke-width="4" />
+<line x1="406" y1="102" x2="442" y2="134" stroke="#64748B" stroke-width="4" />
+<line x1="396" y1="122" x2="432" y2="154" stroke="#0033CC" stroke-width="4" />
+<line x1="390" y1="144" x2="424" y2="174" stroke="#64748B" stroke-width="4" />
+<line x1="386" y1="166" x2="420" y2="196" stroke="#001A66" stroke-width="4" />
+<line x1="386" y1="190" x2="420" y2="218" stroke="#64748B" stroke-width="4" />
+<line x1="390" y1="214" x2="424" y2="240" stroke="#0033CC" stroke-width="4" />
+<line x1="398" y1="238" x2="432" y2="262" stroke="#64748B" stroke-width="4" />
+<line x1="366" y1="286" x2="402" y2="314" stroke="#64748B" stroke-width="4" />
+<line x1="352" y1="304" x2="388" y2="332" stroke="#001A66" stroke-width="4" />
+<line x1="336" y1="322" x2="372" y2="350" stroke="#64748B" stroke-width="4" />
+<line x1="318" y1="338" x2="354" y2="366" stroke="#0033CC" stroke-width="4" />
+<line x1="298" y1="354" x2="334" y2="382" stroke="#64748B" stroke-width="4" />
+<line x1="262" y1="392" x2="298" y2="420" stroke="#0033CC" stroke-width="4" />
+<line x1="244" y1="408" x2="280" y2="436" stroke="#64748B" stroke-width="4" />
+<line x1="226" y1="422" x2="262" y2="450" stroke="#001A66" stroke-width="4" />
+</g>
 
-<!-- Scattered Micro-Dots -->
-<circle cx="215" cy="145" r="2.5" fill="#001A66" opacity="0.7" />
-<circle cx="375" cy="80" r="2.5" fill="#0033CC" opacity="0.65" />
-<circle cx="210" cy="235" r="2" fill="#475569" opacity="0.6" />
-<circle cx="435" cy="150" r="2.5" fill="#001A66" opacity="0.7" />
-<circle cx="310" cy="265" r="2" fill="#0033CC" opacity="0.65" />
-<circle cx="215" cy="365" r="2.5" fill="#475569" opacity="0.6" />
-<circle cx="375" cy="445" r="2.5" fill="#0033CC" opacity="0.65" />
-<circle cx="195" cy="440" r="2" fill="#001A66" opacity="0.6" />
+<!-- Diagonal Double Helix Backbones -->
+<path d="M 218 442 C 265 365, 435 320, 422 215 C 412 135, 445 55, 515 -8" fill="none" stroke="url(#helixStrandA)" stroke-width="7.5" stroke-linecap="round" />
+<path d="M 218 442 C 265 365, 435 320, 422 215 C 412 135, 445 55, 515 -8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+
+<path d="M 274 448 C 318 372, 382 325, 388 215 C 392 132, 415 58, 472 -6" fill="none" stroke="url(#helixStrandB)" stroke-width="7.5" stroke-linecap="round" />
+<path d="M 274 448 C 318 372, 382 325, 388 215 C 392 132, 415 58, 472 -6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+
+<!-- Lower-Right Chemical Ring & Substituents -->
+<g stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<polygon points="410,335 436,320 462,335 462,365 436,380 410,365" />
+<line x1="436" y1="327" x2="455" y2="338" stroke="#64748B" stroke-width="1.6" />
+<line x1="416" y1="362" x2="436" y2="373" stroke="#64748B" stroke-width="1.6" />
+<line x1="410" y1="335" x2="386" y2="322" />
+<line x1="410" y1="365" x2="385" y2="380" />
+<line x1="462" y1="335" x2="486" y2="318" />
+<line x1="486" y1="318" x2="486" y2="290" />
+<line x1="486" y1="318" x2="512" y2="328" />
+<line x1="462" y1="365" x2="488" y2="382" />
+<line x1="436" y1="380" x2="436" y2="408" />
+</g>
+<circle cx="386" cy="322" r="5" fill="#475569" />
+<circle cx="385" cy="380" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="486" cy="290" r="5.5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+<circle cx="512" cy="328" r="5" fill="#0033CC" />
+<circle cx="488" cy="382" r="5.5" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
+<circle cx="436" cy="408" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="394" cy="422" r="5.5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
 </svg>
 
-<div style="position: relative; z-index: 1; max-width: 70%;">
+<div style="position: relative; z-index: 1; max-width: 58%;">
 <div class="hero-badge">COMPUTATIONAL ONCOLOGY · EXPLAINABLE AI PLATFORM</div>
 <h1 class="hero-title">Drug Synergy<br>Prediction (DRS)</h1>
-<p class="hero-subtitle">Predicting combinatorial anticancer drug synergy. Leverage LINCS L1000 gene expression and SHAP pathway attribution to discover optimal therapy combinations with explainable AI.</p>
+<p class="hero-subtitle">Predicting combinatorial anticancer drug synergy and identifying optimal therapeutic pairings using LINCS gene expression data and advanced computational models.</p>
 <div class="hero-group">GROUP(G1451)</div>
 </div>
 </div>
 """, unsafe_allow_html=True)
 
-    btn_col1, _ = st.columns([1.1, 4])
+    btn_col1, _ = st.columns([1.15, 4])
     with btn_col1:
         if st.button("Enter Platform", type="primary", use_container_width=True):
             st.session_state["entered_app"] = True
