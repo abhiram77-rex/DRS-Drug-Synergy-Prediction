@@ -592,19 +592,6 @@ margin-top: 0.25rem;
 
 <div class="hero-card">
 <svg width="540" height="440" viewBox="0 0 540 440" style="position: absolute; right: 0; top: 0; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="helixStrandA" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#001A66" />
-<stop offset="50%" stop-color="#0033CC" />
-<stop offset="100%" stop-color="#001A66" />
-</linearGradient>
-<linearGradient id="helixStrandB" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#0033CC" />
-<stop offset="50%" stop-color="#1E3A8A" />
-<stop offset="100%" stop-color="#001A66" />
-</linearGradient>
-</defs>
-
 <!-- Upper-Left Chemical Ring & Substituents -->
 <g stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <polygon points="216,86 243,70 270,86 270,117 243,133 216,117" />
@@ -630,34 +617,37 @@ margin-top: 0.25rem;
 <circle cx="337" cy="102" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
 <circle cx="297" cy="129" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
 
-<!-- Diagonal Double Helix (Symmetric Half-Waves + Aligned Base-Pair Rungs) -->
+<!-- Diagonal DNA Double Helix (Smooth Continuous Waves + Base-Pair Rungs) -->
 <g transform="translate(405, 215) rotate(28)">
+<!-- Base-Pair Rungs -->
 <g stroke-linecap="round" stroke-width="3.6">
-<line x1="-28" y1="-194" x2="28" y2="-194" stroke="#64748B" />
-<line x1="-40" y1="-172.5" x2="40" y2="-172.5" stroke="#0033CC" />
-<line x1="-28" y1="-151" x2="28" y2="-151" stroke="#64748B" />
-<line x1="15" y1="-92" x2="-15" y2="-92" stroke="#001A66" />
-<line x1="34" y1="-74" x2="-34" y2="-74" stroke="#64748B" />
-<line x1="40" y1="-57.5" x2="-40" y2="-57.5" stroke="#0033CC" />
-<line x1="30" y1="-38" x2="-30" y2="-38" stroke="#64748B" />
-<line x1="12" y1="-20" x2="-12" y2="-20" stroke="#001A66" />
-<line x1="-12" y1="20" x2="12" y2="20" stroke="#0033CC" />
-<line x1="-30" y1="38" x2="30" y2="38" stroke="#64748B" />
-<line x1="-40" y1="57.5" x2="40" y2="57.5" stroke="#001A66" />
-<line x1="-34" y1="74" x2="34" y2="74" stroke="#64748B" />
-<line x1="-15" y1="92" x2="15" y2="92" stroke="#0033CC" />
-<line x1="28" y1="151" x2="-28" y2="151" stroke="#64748B" />
-<line x1="40" y1="172.5" x2="-40" y2="172.5" stroke="#001A66" />
-<line x1="28" y1="194" x2="-28" y2="194" stroke="#64748B" />
+<line x1="-26" y1="-208" x2="26" y2="-208" stroke="#001A66" />
+<line x1="-37" y1="-190" x2="37" y2="-190" stroke="#64748B" />
+<line x1="-42" y1="-172" x2="42" y2="-172" stroke="#0033CC" />
+<line x1="-37" y1="-154" x2="37" y2="-154" stroke="#64748B" />
+<line x1="-22" y1="-136" x2="22" y2="-136" stroke="#001A66" />
+<line x1="20" y1="-96" x2="-20" y2="-96" stroke="#64748B" />
+<line x1="36" y1="-78" x2="-36" y2="-78" stroke="#0033CC" />
+<line x1="42" y1="-60" x2="-42" y2="-60" stroke="#001A66" />
+<line x1="36" y1="-42" x2="-36" y2="-42" stroke="#64748B" />
+<line x1="20" y1="-24" x2="-20" y2="-24" stroke="#0033CC" />
+<line x1="-20" y1="24" x2="20" y2="24" stroke="#001A66" />
+<line x1="-36" y1="42" x2="36" y2="42" stroke="#64748B" />
+<line x1="-42" y1="60" x2="42" y2="60" stroke="#0033CC" />
+<line x1="-36" y1="78" x2="36" y2="78" stroke="#64748B" />
+<line x1="-20" y1="96" x2="20" y2="96" stroke="#001A66" />
+<line x1="22" y1="136" x2="-22" y2="136" stroke="#64748B" />
+<line x1="37" y1="154" x2="-37" y2="154" stroke="#0033CC" />
+<line x1="42" y1="172" x2="-42" y2="172" stroke="#001A66" />
+<line x1="37" y1="190" x2="-37" y2="190" stroke="#64748B" />
+<line x1="26" y1="208" x2="-26" y2="208" stroke="#0033CC" />
 </g>
 
-<!-- Strand A Backbone -->
-<path d="M 0 -230 C 0 -194, -42 -194, -42 -172.5 C -42 -151, 0 -151, 0 -115 C 0 -79, 42 -79, 42 -57.5 C 42 -36, 0 -36, 0 0 C 0 36, -42 36, -42 57.5 C -42 79, 0 79, 0 115 C 0 151, 42 151, 42 172.5 C 42 194, 0 194, 0 230" fill="none" stroke="url(#helixStrandA)" stroke-width="7.2" stroke-linecap="round" />
-<path d="M 0 -230 C 0 -194, -42 -194, -42 -172.5 C -42 -151, 0 -151, 0 -115 C 0 -79, 42 -79, 42 -57.5 C 42 -36, 0 -36, 0 0 C 0 36, -42 36, -42 57.5 C -42 79, 0 79, 0 115 C 0 151, 42 151, 42 172.5 C 42 194, 0 194, 0 230" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+<!-- Strand 1 (Smooth Sine-Like Wave) -->
+<path d="M 0 -224 C -56 -196, -56 -140, 0 -112 C 56 -84, 56 -28, 0 0 C -56 28, -56 84, 0 112 C 56 140, 56 196, 0 224" fill="none" stroke="#001A66" stroke-width="6.2" stroke-linecap="round" />
 
-<!-- Strand B Backbone -->
-<path d="M 0 -230 C 0 -194, 42 -194, 42 -172.5 C 42 -151, 0 -151, 0 -115 C 0 -79, -42 -79, -42 -57.5 C -42 -36, 0 -36, 0 0 C 0 36, 42 36, 42 57.5 C 42 79, 0 79, 0 115 C 0 151, -42 151, -42 172.5 C -42 194, 0 194, 0 230" fill="none" stroke="url(#helixStrandB)" stroke-width="7.2" stroke-linecap="round" />
-<path d="M 0 -230 C 0 -194, 42 -194, 42 -172.5 C 42 -151, 0 -151, 0 -115 C 0 -79, -42 -79, -42 -57.5 C -42 -36, 0 -36, 0 0 C 0 36, 42 36, 42 57.5 C 42 79, 0 79, 0 115 C 0 151, -42 151, -42 172.5 C -42 194, 0 194, 0 230" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+<!-- Strand 2 (Opposite-Phase Smooth Wave) -->
+<path d="M 0 -224 C 56 -196, 56 -140, 0 -112 C -56 -84, -56 -28, 0 0 C 56 28, 56 84, 0 112 C -56 140, -56 196, 0 224" fill="none" stroke="#0033CC" stroke-width="6.2" stroke-linecap="round" />
 </g>
 
 <!-- Lower-Right Chemical Ring & Substituents -->
