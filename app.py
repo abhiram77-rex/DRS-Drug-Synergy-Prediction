@@ -617,37 +617,37 @@ margin-top: 0.25rem;
 <circle cx="337" cy="102" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
 <circle cx="297" cy="129" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
 
-<!-- Diagonal DNA Double Helix (Smooth Continuous Waves + Base-Pair Rungs) -->
+<!-- Diagonal DNA Double Helix (Open Split Ends + Base-Pair Rungs) -->
 <g transform="translate(405, 215) rotate(28)">
 <!-- Base-Pair Rungs -->
 <g stroke-linecap="round" stroke-width="3.6">
-<line x1="-26" y1="-208" x2="26" y2="-208" stroke="#001A66" />
-<line x1="-37" y1="-190" x2="37" y2="-190" stroke="#64748B" />
-<line x1="-42" y1="-172" x2="42" y2="-172" stroke="#0033CC" />
-<line x1="-37" y1="-154" x2="37" y2="-154" stroke="#64748B" />
-<line x1="-22" y1="-136" x2="22" y2="-136" stroke="#001A66" />
-<line x1="20" y1="-96" x2="-20" y2="-96" stroke="#64748B" />
-<line x1="36" y1="-78" x2="-36" y2="-78" stroke="#0033CC" />
-<line x1="42" y1="-60" x2="-42" y2="-60" stroke="#001A66" />
-<line x1="36" y1="-42" x2="-36" y2="-42" stroke="#64748B" />
-<line x1="20" y1="-24" x2="-20" y2="-24" stroke="#0033CC" />
-<line x1="-20" y1="24" x2="20" y2="24" stroke="#001A66" />
-<line x1="-36" y1="42" x2="36" y2="42" stroke="#64748B" />
-<line x1="-42" y1="60" x2="42" y2="60" stroke="#0033CC" />
-<line x1="-36" y1="78" x2="36" y2="78" stroke="#64748B" />
-<line x1="-20" y1="96" x2="20" y2="96" stroke="#001A66" />
-<line x1="22" y1="136" x2="-22" y2="136" stroke="#64748B" />
-<line x1="37" y1="154" x2="-37" y2="154" stroke="#0033CC" />
-<line x1="42" y1="172" x2="-42" y2="172" stroke="#001A66" />
-<line x1="37" y1="190" x2="-37" y2="190" stroke="#64748B" />
-<line x1="26" y1="208" x2="-26" y2="208" stroke="#0033CC" />
+<line x1="-30" y1="-206" x2="18" y2="-206" stroke="#001A66" />
+<line x1="-39" y1="-188" x2="30" y2="-188" stroke="#64748B" />
+<line x1="-42" y1="-170" x2="38" y2="-170" stroke="#0033CC" />
+<line x1="-37" y1="-152" x2="34" y2="-152" stroke="#64748B" />
+<line x1="-22" y1="-134" x2="20" y2="-134" stroke="#001A66" />
+<line x1="20" y1="-94" x2="-20" y2="-94" stroke="#64748B" />
+<line x1="36" y1="-76" x2="-36" y2="-76" stroke="#0033CC" />
+<line x1="42" y1="-58" x2="-42" y2="-58" stroke="#001A66" />
+<line x1="36" y1="-40" x2="-36" y2="-40" stroke="#64748B" />
+<line x1="20" y1="-22" x2="-20" y2="-22" stroke="#0033CC" />
+<line x1="-20" y1="22" x2="20" y2="22" stroke="#001A66" />
+<line x1="-36" y1="40" x2="36" y2="40" stroke="#64748B" />
+<line x1="-42" y1="58" x2="42" y2="58" stroke="#0033CC" />
+<line x1="-36" y1="76" x2="36" y2="76" stroke="#64748B" />
+<line x1="-20" y1="94" x2="20" y2="94" stroke="#001A66" />
+<line x1="20" y1="134" x2="-22" y2="134" stroke="#64748B" />
+<line x1="34" y1="152" x2="-37" y2="152" stroke="#0033CC" />
+<line x1="38" y1="170" x2="-42" y2="170" stroke="#001A66" />
+<line x1="30" y1="188" x2="-39" y2="188" stroke="#64748B" />
+<line x1="18" y1="206" x2="-30" y2="206" stroke="#0033CC" />
 </g>
 
-<!-- Strand 1 (Smooth Sine-Like Wave) -->
-<path d="M 0 -224 C -56 -196, -56 -140, 0 -112 C 56 -84, 56 -28, 0 0 C -56 28, -56 84, 0 112 C 56 140, 56 196, 0 224" fill="none" stroke="#001A66" stroke-width="6.2" stroke-linecap="round" />
+<!-- Strand 1 (Open at Top & Bottom Ends) -->
+<path d="M -28 -224 C -56 -196, -56 -140, 0 -112 C 56 -84, 56 -28, 0 0 C -56 28, -56 84, 0 112 C 56 140, 56 196, 28 224" fill="none" stroke="#001A66" stroke-width="6.2" stroke-linecap="round" />
 
-<!-- Strand 2 (Opposite-Phase Smooth Wave) -->
-<path d="M 0 -224 C 56 -196, 56 -140, 0 -112 C -56 -84, -56 -28, 0 0 C 56 28, 56 84, 0 112 C -56 140, -56 196, 0 224" fill="none" stroke="#0033CC" stroke-width="6.2" stroke-linecap="round" />
+<!-- Strand 2 (Open at Top & Bottom Ends) -->
+<path d="M 28 -224 C 56 -196, 56 -140, 0 -112 C -56 -84, -56 -28, 0 0 C 56 28, 56 84, 0 112 C -56 140, -56 196, -28 224" fill="none" stroke="#0033CC" stroke-width="6.2" stroke-linecap="round" />
 </g>
 
 <!-- Lower-Right Chemical Ring & Substituents -->
