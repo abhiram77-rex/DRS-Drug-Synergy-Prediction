@@ -605,33 +605,33 @@ margin-top: 0.25rem;
 </linearGradient>
 </defs>
 
-<!-- Upper-Left Chemical Ring & Substituents (Clear of Helix) -->
+<!-- Upper-Left Chemical Ring & Substituents -->
 <g stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<polygon points="212,92 240,76 268,92 268,124 240,140 212,124" />
-<line x1="240" y1="83" x2="261" y2="95" stroke="#64748B" stroke-width="1.6" />
-<line x1="219" y1="120" x2="240" y2="132" stroke="#64748B" stroke-width="1.6" />
-<line x1="262" y1="120" x2="262" y2="97" stroke="#64748B" stroke-width="1.6" />
-<line x1="212" y1="92" x2="186" y2="79" />
-<line x1="212" y1="124" x2="185" y2="139" />
-<line x1="240" y1="140" x2="240" y2="168" />
-<line x1="268" y1="92" x2="290" y2="72" />
-<line x1="290" y1="72" x2="290" y2="38" />
-<line x1="290" y1="72" x2="316" y2="84" />
-<line x1="316" y1="84" x2="338" y2="63" />
-<line x1="316" y1="84" x2="338" y2="109" />
-<line x1="268" y1="124" x2="296" y2="137" />
+<polygon points="184,88 211,72 238,88 238,119 211,135 184,119" />
+<line x1="211" y1="79" x2="231" y2="91" stroke="#64748B" stroke-width="1.6" />
+<line x1="191" y1="115" x2="211" y2="127" stroke="#64748B" stroke-width="1.6" />
+<line x1="232" y1="115" x2="232" y2="93" stroke="#64748B" stroke-width="1.6" />
+<line x1="184" y1="88" x2="159" y2="75" />
+<line x1="184" y1="119" x2="158" y2="134" />
+<line x1="211" y1="135" x2="211" y2="162" />
+<line x1="238" y1="88" x2="259" y2="69" />
+<line x1="259" y1="69" x2="259" y2="36" />
+<line x1="259" y1="69" x2="284" y2="80" />
+<line x1="284" y1="80" x2="305" y2="60" />
+<line x1="284" y1="80" x2="305" y2="104" />
+<line x1="238" y1="119" x2="265" y2="131" />
 </g>
-<circle cx="186" cy="79" r="5.5" fill="#475569" />
-<circle cx="185" cy="139" r="5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="240" cy="168" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="290" cy="72" r="6.5" fill="#001A66" />
-<circle cx="290" cy="38" r="5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
-<circle cx="338" cy="63" r="4.5" fill="#334155" />
-<circle cx="338" cy="109" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="296" cy="137" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
+<circle cx="159" cy="75" r="5.5" fill="#475569" />
+<circle cx="158" cy="134" r="5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="211" cy="162" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="259" cy="69" r="6.5" fill="#001A66" />
+<circle cx="259" cy="36" r="5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+<circle cx="305" cy="60" r="4.5" fill="#334155" />
+<circle cx="305" cy="104" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="265" cy="131" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
 
-<!-- Diagonal Double Helix (Positioned cleanly from bottom-left to top-right) -->
-<g transform="translate(412, 222) rotate(-28)">
+<!-- Diagonal Double Helix (Centered at 375, 215 and rotated -28 deg) -->
+<g transform="translate(375, 215) rotate(-28)">
 <!-- Base-Pair Rungs Connecting Strand A & Strand B -->
 <g stroke-linecap="round" stroke-width="3.6">
 <line x1="-38" y1="-215" x2="38" y2="-215" stroke="#001A66" />
@@ -666,26 +666,26 @@ margin-top: 0.25rem;
 <path d="M 29 -235 C 46 -210, 48 -158, 20 -128 C -12 -92, -46 -60, -46 0 C -46 60, -12 92, 20 128 C 48 158, 46 210, 29 235" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
 </g>
 
-<!-- Lower-Right Chemical Ring & Substituents (Clear of Helix) -->
+<!-- Lower-Right Chemical Ring & Substituents -->
 <g stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<polygon points="418,342 443,328 468,342 468,371 443,385 418,371" />
-<line x1="443" y1="334" x2="461" y2="345" stroke="#64748B" stroke-width="1.6" />
-<line x1="424" y1="368" x2="443" y2="379" stroke="#64748B" stroke-width="1.6" />
-<line x1="418" y1="342" x2="395" y2="329" />
-<line x1="418" y1="371" x2="394" y2="385" />
-<line x1="468" y1="342" x2="491" y2="326" />
-<line x1="491" y1="326" x2="491" y2="299" />
-<line x1="491" y1="326" x2="516" y2="336" />
-<line x1="468" y1="371" x2="493" y2="387" />
-<line x1="443" y1="385" x2="443" y2="412" />
+<polygon points="424,338 449,324 474,338 474,367 449,381 424,367" />
+<line x1="449" y1="330" x2="467" y2="341" stroke="#64748B" stroke-width="1.6" />
+<line x1="430" y1="364" x2="449" y2="375" stroke="#64748B" stroke-width="1.6" />
+<line x1="424" y1="338" x2="401" y2="325" />
+<line x1="424" y1="367" x2="400" y2="381" />
+<line x1="474" y1="338" x2="497" y2="322" />
+<line x1="497" y1="322" x2="497" y2="295" />
+<line x1="497" y1="322" x2="522" y2="332" />
+<line x1="474" y1="367" x2="499" y2="383" />
+<line x1="449" y1="381" x2="449" y2="408" />
 </g>
-<circle cx="395" cy="329" r="5" fill="#475569" />
-<circle cx="394" cy="385" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="491" cy="299" r="5.5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
-<circle cx="516" cy="336" r="5" fill="#0033CC" />
-<circle cx="493" cy="387" r="5.5" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
-<circle cx="443" cy="412" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
-<circle cx="402" cy="425" r="5.5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="401" cy="325" r="5" fill="#475569" />
+<circle cx="400" cy="381" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="497" cy="295" r="5.5" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+<circle cx="522" cy="332" r="5" fill="#0033CC" />
+<circle cx="499" cy="383" r="5.5" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
+<circle cx="449" cy="408" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
+<circle cx="408" cy="421" r="5.5" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
 </svg>
 
 <div style="position: relative; z-index: 1; max-width: 58%;">
