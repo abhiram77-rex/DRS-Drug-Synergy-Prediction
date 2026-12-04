@@ -536,7 +536,7 @@ def render_clean_html_table(headers: list[str], rows_html: list[str]) -> str:
 
 
 # ==============================================================================
-# 3.5. HERO LANDING SCREEN (Dark Neon Blue Theme)
+# 3.5. HERO LANDING SCREEN (Sketch DNA Theme)
 # ==============================================================================
 st.session_state.setdefault("entered_app", False)
 
@@ -584,67 +584,83 @@ max-width: 55%;
 </style>
 
 <div class="hero-card">
-<!-- Sketchy SVG: DNA & Molecular Network -->
+<!-- Sketchy SVG: DNA Double Helix & Molecular Network -->
 <svg width="450" height="500" viewBox="0 0 450 500" style="position: absolute; right: -20px; top: -30px; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
 <!-- Blueprint Construction Lines -->
 <line x1="50" y1="0" x2="350" y2="500" stroke="#CBD5E1" stroke-width="0.5" stroke-dasharray="4 4" />
 <line x1="0" y1="250" x2="450" y2="150" stroke="#CBD5E1" stroke-width="0.5" stroke-dasharray="2 2" />
 <circle cx="200" cy="250" r="180" fill="none" stroke="#E2E8F0" stroke-width="0.5" />
 
-<!-- Sketch DNA Strand 1 (Layered strokes for pencil effect) -->
-<path d="M 50 450 Q 200 250 150 100 T 350 -50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
-<path d="M 48 452 Q 198 248 152 98 T 348 -48" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
-<path d="M 52 448 Q 202 252 148 102 T 352 -52" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+<!-- ROTATED GROUP FOR DNA HELIX -->
+<g transform="rotate(25, 200, 250)">
+    <!-- Sketch DNA Strand 1 (Layered cubic bezier curves for overlapping sine waves) -->
+    <path d="M150,550 C250,500 250,400 150,350 C50,300 50,200 150,150 C250,100 250,0 150,-50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
+    <path d="M148,552 C252,498 248,398 148,352 C48,298 52,198 148,152 C248,98 252,-2 148,-52" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
+    <path d="M152,548 C248,502 252,402 152,348 C52,302 48,202 152,148 C252,102 248,2 152,-48" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
 
-<!-- Sketch DNA Strand 2 -->
-<path d="M 250 450 Q 100 250 250 100 T 150 -50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
-<path d="M 248 452 Q 98 248 252 98 T 148 -48" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
-<path d="M 252 448 Q 102 252 248 102 T 152 -52" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+    <!-- Sketch DNA Strand 2 -->
+    <path d="M150,550 C50,500 50,400 150,350 C250,300 250,200 150,150 C50,100 50,0 150,-50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
+    <path d="M148,552 C48,498 52,398 148,352 C252,298 248,198 148,152 C48,98 52,-2 148,-52" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
+    <path d="M152,548 C52,502 48,402 152,348 C248,302 252,202 152,148 C52,102 48,2 152,-48" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
 
-<!-- Hand-drawn DNA Rungs -->
-<line x1="85" y1="400" x2="215" y2="400" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
-<line x1="85" y1="398" x2="215" y2="398" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
-<line x1="125" y1="350" x2="175" y2="350" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
-<line x1="125" y1="348" x2="175" y2="348" stroke="#0033CC" stroke-width="0.5" opacity="0.5"/>
-<line x1="125" y1="250" x2="175" y2="250" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
-<line x1="123" y1="252" x2="177" y2="252" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
-<line x1="85" y1="200" x2="215" y2="200" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
-<line x1="87" y1="202" x2="213" y2="202" stroke="#0033CC" stroke-width="0.5" opacity="0.5"/>
-<line x1="125" y1="150" x2="175" y2="150" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
-<line x1="200" y1="50" x2="300" y2="50" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
-<line x1="200" y1="48" x2="300" y2="48" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+    <!-- Hand-drawn DNA Rungs (Base Pairs) -->
+    <g stroke="#001A66" stroke-width="1.2" opacity="0.7">
+        <line x1="75" y1="500" x2="225" y2="500" />
+        <line x1="75" y1="450" x2="225" y2="450" />
+        <line x1="115" y1="375" x2="185" y2="375" />
+        <line x1="115" y1="325" x2="185" y2="325" />
+        <line x1="75" y1="300" x2="225" y2="300" />
+        <line x1="75" y1="250" x2="225" y2="250" />
+        <line x1="75" y1="200" x2="225" y2="200" />
+        <line x1="115" y1="175" x2="185" y2="175" />
+        <line x1="115" y1="125" x2="185" y2="125" />
+        <line x1="75" y1="100" x2="225" y2="100" />
+        <line x1="75" y1="50" x2="225" y2="50" />
+    </g>
+    <!-- Rung offsets for sketch look -->
+    <g stroke="#4A5568" stroke-width="0.5" opacity="0.5">
+        <line x1="73" y1="502" x2="227" y2="502" />
+        <line x1="73" y1="448" x2="227" y2="448" />
+        <line x1="73" y1="248" x2="227" y2="248" />
+        <line x1="73" y1="198" x2="227" y2="198" />
+        <line x1="73" y1="98" x2="227" y2="98" />
+    </g>
+</g>
 
-<!-- Sketchy Molecular Nodes -->
+<!-- Sketchy Molecular Nodes (Overlaying / Interacting with DNA) -->
 <!-- Node 1 -->
-<circle cx="350" cy="200" r="18" fill="none" stroke="#001A66" stroke-width="1.5" />
-<circle cx="350" cy="200" r="16" fill="none" stroke="#4A5568" stroke-width="0.5" />
-<circle cx="350" cy="200" r="6" fill="#0033CC" />
+<circle cx="340" cy="180" r="18" fill="none" stroke="#001A66" stroke-width="1.5" />
+<circle cx="340" cy="180" r="16" fill="none" stroke="#4A5568" stroke-width="0.5" />
+<circle cx="340" cy="180" r="5" fill="#0033CC" />
 
 <!-- Node 2 -->
-<circle cx="280" cy="320" r="24" fill="none" stroke="#001A66" stroke-width="1.5" />
-<circle cx="280" cy="320" r="26" fill="none" stroke="#0033CC" stroke-width="0.5" opacity="0.6"/>
-<path d="M 265 310 L 295 330 M 265 330 L 295 310" stroke="#001A66" stroke-width="0.5"/>
+<circle cx="280" cy="340" r="22" fill="none" stroke="#001A66" stroke-width="1.5" />
+<circle cx="280" cy="340" r="24" fill="none" stroke="#0033CC" stroke-width="0.5" opacity="0.6"/>
+<path d="M 268 332 L 292 348 M 268 348 L 292 332" stroke="#001A66" stroke-width="0.5"/>
 
 <!-- Node 3 (Hexagon) -->
-<polygon points="380,100 410,115 410,145 380,160 350,145 350,115" fill="none" stroke="#001A66" stroke-width="1.5"/>
-<polygon points="378,98 412,115 412,147 378,162 348,147 348,115" fill="none" stroke="#4A5568" stroke-width="0.5"/>
+<polygon points="380,80 410,95 410,125 380,140 350,125 350,95" fill="none" stroke="#001A66" stroke-width="1.5"/>
+<polygon points="378,78 412,95 412,127 378,142 348,127 348,95" fill="none" stroke="#4A5568" stroke-width="0.5"/>
+<circle cx="380" cy="110" r="4" fill="#001A66"/>
 
 <!-- Node 4 -->
-<circle cx="400" cy="280" r="12" fill="none" stroke="#001A66" stroke-width="1.5" />
-<circle cx="400" cy="280" r="4" fill="#4A5568" />
+<circle cx="410" cy="270" r="14" fill="none" stroke="#001A66" stroke-width="1.5" />
+<circle cx="410" cy="270" r="4" fill="#4A5568" />
 
 <!-- Connecting Network Lines -->
-<line x1="350" y1="200" x2="280" y2="320" stroke="#001A66" stroke-width="1" />
-<line x1="348" y1="202" x2="278" y2="322" stroke="#4A5568" stroke-width="0.5" />
-<line x1="350" y1="200" x2="380" y2="160" stroke="#001A66" stroke-width="1" />
-<line x1="350" y1="200" x2="400" y2="280" stroke="#001A66" stroke-width="1" />
-<line x1="352" y1="200" x2="402" y2="280" stroke="#0033CC" stroke-width="0.5" />
+<line x1="340" y1="180" x2="280" y2="340" stroke="#001A66" stroke-width="1" />
+<line x1="338" y1="182" x2="278" y2="342" stroke="#4A5568" stroke-width="0.5" />
+<line x1="340" y1="180" x2="380" y2="140" stroke="#001A66" stroke-width="1" />
+<line x1="340" y1="180" x2="410" y2="270" stroke="#001A66" stroke-width="1" />
+<line x1="342" y1="180" x2="412" y2="270" stroke="#0033CC" stroke-width="0.5" />
+<line x1="280" y1="340" x2="380" y2="420" stroke="#001A66" stroke-width="1" />
+<circle cx="380" cy="420" r="6" fill="none" stroke="#001A66" stroke-width="1.5" />
 
 <!-- Floating Details -->
-<circle cx="420" cy="200" r="2" fill="#001A66"/>
-<circle cx="280" cy="150" r="2" fill="#0033CC"/>
-<circle cx="320" cy="400" r="3" fill="#4A5568"/>
-<circle cx="200" cy="350" r="2" fill="#001A66"/>
+<circle cx="430" cy="180" r="2" fill="#001A66"/>
+<circle cx="250" cy="120" r="3" fill="#0033CC"/>
+<circle cx="330" cy="450" r="3" fill="#4A5568"/>
+<circle cx="160" cy="380" r="2" fill="#001A66"/>
 </svg>
 
 <div style="position: relative; z-index: 1; max-width: 65%;">
@@ -664,7 +680,6 @@ max-width: 55%;
 
     # Halt script execution here so the rest of the app doesn't load yet
     st.stop()
-
 # ==============================================================================
 # 4. HOME OVERVIEW SECTION
 # ==============================================================================
