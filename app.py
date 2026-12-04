@@ -602,6 +602,7 @@ max-width: 85%;
 <div class="hero-badge">COMPUTATIONAL ONCOLOGY · EXPLAINABLE AI PLATFORM</div>
 <h1 class="hero-title">Drug Synergy<br>Prediction (DRS)</h1>
 <p class="hero-subtitle">Predicting combinatorial anticancer drug synergy. Leverage LINCS L1000 gene expression and SHAP pathway attribution to discover optimal therapy combinations with explainable AI.</p>
+<div class="hero-group">GROUP(G1451)</div>
 </div>
 </div>
 """, unsafe_allow_html=True)
