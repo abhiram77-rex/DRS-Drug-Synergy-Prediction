@@ -630,35 +630,34 @@ margin-top: 0.25rem;
 <circle cx="376" cy="122" r="6" fill="#FFFFFF" stroke="#001A66" stroke-width="2.2" />
 <circle cx="334" cy="152" r="6" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
 
-<!-- Diagonal Double Helix Rungs (Alternating Navy & Slate) -->
+<!-- Diagonal Double Helix Rungs (Alternating Navy, Blue & Slate) -->
 <g stroke-linecap="round">
-<line x1="454" y1="22" x2="492" y2="54" stroke="#001A66" stroke-width="4" />
-<line x1="468" y1="8" x2="508" y2="40" stroke="#64748B" stroke-width="4" />
-<line x1="484" y1="-4" x2="524" y2="26" stroke="#0033CC" stroke-width="4" />
-<line x1="418" y1="84" x2="454" y2="116" stroke="#001A66" stroke-width="4" />
-<line x1="406" y1="102" x2="442" y2="134" stroke="#64748B" stroke-width="4" />
-<line x1="396" y1="122" x2="432" y2="154" stroke="#0033CC" stroke-width="4" />
-<line x1="390" y1="144" x2="424" y2="174" stroke="#64748B" stroke-width="4" />
-<line x1="386" y1="166" x2="420" y2="196" stroke="#001A66" stroke-width="4" />
-<line x1="386" y1="190" x2="420" y2="218" stroke="#64748B" stroke-width="4" />
-<line x1="390" y1="214" x2="424" y2="240" stroke="#0033CC" stroke-width="4" />
-<line x1="398" y1="238" x2="432" y2="262" stroke="#64748B" stroke-width="4" />
-<line x1="366" y1="286" x2="402" y2="314" stroke="#64748B" stroke-width="4" />
-<line x1="352" y1="304" x2="388" y2="332" stroke="#001A66" stroke-width="4" />
-<line x1="336" y1="322" x2="372" y2="350" stroke="#64748B" stroke-width="4" />
-<line x1="318" y1="338" x2="354" y2="366" stroke="#0033CC" stroke-width="4" />
-<line x1="298" y1="354" x2="334" y2="382" stroke="#64748B" stroke-width="4" />
-<line x1="262" y1="392" x2="298" y2="420" stroke="#0033CC" stroke-width="4" />
-<line x1="244" y1="408" x2="280" y2="436" stroke="#64748B" stroke-width="4" />
-<line x1="226" y1="422" x2="262" y2="450" stroke="#001A66" stroke-width="4" />
+<line x1="236" y1="422" x2="270" y2="444" stroke="#001A66" stroke-width="4" />
+<line x1="254" y1="402" x2="292" y2="424" stroke="#64748B" stroke-width="4" />
+<line x1="274" y1="382" x2="314" y2="402" stroke="#0033CC" stroke-width="4" />
+<line x1="296" y1="362" x2="336" y2="378" stroke="#64748B" stroke-width="4" />
+<line x1="318" y1="344" x2="356" y2="354" stroke="#001A66" stroke-width="4" />
+<line x1="362" y1="306" x2="396" y2="306" stroke="#64748B" stroke-width="4" />
+<line x1="382" y1="284" x2="412" y2="282" stroke="#0033CC" stroke-width="4" />
+<line x1="398" y1="260" x2="424" y2="258" stroke="#64748B" stroke-width="4" />
+<line x1="408" y1="234" x2="432" y2="236" stroke="#001A66" stroke-width="4" />
+<line x1="412" y1="206" x2="436" y2="212" stroke="#64748B" stroke-width="4" />
+<line x1="404" y1="154" x2="438" y2="168" stroke="#0033CC" stroke-width="4" />
+<line x1="396" y1="130" x2="432" y2="146" stroke="#64748B" stroke-width="4" />
+<line x1="392" y1="106" x2="428" y2="124" stroke="#001A66" stroke-width="4" />
+<line x1="394" y1="82" x2="430" y2="102" stroke="#64748B" stroke-width="4" />
+<line x1="402" y1="58" x2="438" y2="80" stroke="#0033CC" stroke-width="4" />
+<line x1="454" y1="12" x2="492" y2="36" stroke="#64748B" stroke-width="4" />
+<line x1="472" y1="-6" x2="510" y2="18" stroke="#001A66" stroke-width="4" />
 </g>
 
-<!-- Diagonal Double Helix Backbones -->
-<path d="M 218 442 C 265 365, 435 320, 422 215 C 412 135, 445 55, 515 -8" fill="none" stroke="url(#helixStrandA)" stroke-width="7.5" stroke-linecap="round" />
-<path d="M 218 442 C 265 365, 435 320, 422 215 C 412 135, 445 55, 515 -8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+<!-- Diagonal Double Helix Strand A -->
+<path d="M 222 440 C 265 375, 365 365, 422 280 C 455 230, 385 180, 396 105 C 405 45, 465 15, 512 -8" fill="none" stroke="url(#helixStrandA)" stroke-width="7.5" stroke-linecap="round" />
+<path d="M 222 440 C 265 375, 365 365, 422 280 C 455 230, 385 180, 396 105 C 405 45, 465 15, 512 -8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
 
-<path d="M 274 448 C 318 372, 382 325, 388 215 C 392 132, 415 58, 472 -6" fill="none" stroke="url(#helixStrandB)" stroke-width="7.5" stroke-linecap="round" />
-<path d="M 274 448 C 318 372, 382 325, 388 215 C 392 132, 415 58, 472 -6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+<!-- Diagonal Double Helix Strand B -->
+<path d="M 282 446 C 315 385, 345 335, 398 282 C 448 232, 425 175, 434 105 C 442 45, 435 15, 476 -8" fill="none" stroke="url(#helixStrandB)" stroke-width="7.5" stroke-linecap="round" />
+<path d="M 282 446 C 315 385, 345 335, 398 282 C 448 232, 425 175, 434 105 C 442 45, 435 15, 476 -8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
 
 <!-- Lower-Right Chemical Ring & Substituents -->
 <g stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
