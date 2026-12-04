@@ -2,8 +2,8 @@
 DRS - Drug Synergy Prediction: inference engine.
 
 Loads the trained XGBoost model and the per-drug feature table, and exposes:
-    - get_available_drugs()            -> sorted list of drug names
-    - predict_synergy(drug1, drug2)    -> symmetry-averaged ZIP score (float)
+- get_available_drugs()            -> sorted list of drug names
+- predict_synergy(drug1, drug2)    -> symmetry-averaged ZIP score (float)
 
 Model input layout (from models/feature_names.json, 24,656 features):
     [Drug1_<gene> ... | Drug2_<gene> ...]
@@ -120,12 +120,45 @@ def feature_layout() -> Tuple[np.ndarray, List[str], np.ndarray]:
     return is_drug1, source_cols, partner_idx
 
 
+def _normalize_custom_features(
+    custom_df: pd.DataFrame | None,
+    expected_columns: pd.Index,
+) -> pd.DataFrame | None:
+    if custom_df is None or custom_df.empty:
+        return None
+
+    df = custom_df.copy()
+    if "DRUG_NAME_LOWER" in df.columns and df.index.name != "DRUG_NAME_LOWER":
+        df = df.set_index("DRUG_NAME_LOWER")
+
+    df.index = df.index.astype(str).str.strip()
+    df.columns = df.columns.astype(str).str.strip()
+    df = df[~df.index.duplicated(keep="last")]
+
+    common_cols = [c for c in expected_columns if c in df.columns]
+    if not common_cols:
+        return None
+    return df[common_cols]
+
+
+def get_features_table(custom_df: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Base cached feature table merged in-memory with optional custom session drugs."""
+    base = load_features()
+    custom = _normalize_custom_features(custom_df, base.columns)
+    if custom is None:
+        return base
+
+    combined = pd.concat([base, custom], axis=0)
+    combined = combined[~combined.index.duplicated(keep="last")]
+    return combined
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-def _resolve_drug(name: str) -> str:
+def _resolve_drug(name: str, custom_df: pd.DataFrame | None = None) -> str:
     """Return the exact index label for a drug (case-insensitive match)."""
-    features = load_features()
+    features = get_features_table(custom_df)
     key = str(name).strip()
     if key in features.index:
         return key
@@ -137,9 +170,13 @@ def _resolve_drug(name: str) -> str:
     )
 
 
-def _drug_values(name: str, source_cols: List[str]) -> np.ndarray:
+def _drug_values(
+    name: str,
+    source_cols: List[str],
+    custom_df: pd.DataFrame | None = None,
+) -> np.ndarray:
     """One drug's values for every model feature column, in model order."""
-    features = load_features()
+    features = get_features_table(custom_df)
     missing = [c for c in dict.fromkeys(source_cols) if c not in features.columns]
     if missing:
         raise ValueError(
@@ -147,25 +184,31 @@ def _drug_values(name: str, source_cols: List[str]) -> np.ndarray:
             f"from drs_features.csv (e.g. {missing[:5]}). CSV columns look "
             f"like {list(features.columns[:5])}."
         )
-    row = features.loc[_resolve_drug(name), source_cols]
+    row = features.loc[_resolve_drug(name, custom_df=custom_df), source_cols]
     return pd.to_numeric(row, errors="coerce").to_numpy(dtype=np.float32)
 
 
-def build_pair_vectors(drug1: str, drug2: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
+def build_pair_vectors(
+    drug1: str,
+    drug2: str,
+    custom_df: pd.DataFrame | None = None,
+) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Forward [drug1 | drug2] and reverse [drug2 | drug1] single-row DataFrames."""
-    if _resolve_drug(drug1) == _resolve_drug(drug2):
+    if _resolve_drug(drug1, custom_df=custom_df) == _resolve_drug(drug2, custom_df=custom_df):
         raise ValueError("Please choose two different drugs.")
-    
+
     is_drug1, source_cols, _ = feature_layout()
-    v1 = _drug_values(drug1, source_cols)
-    v2 = _drug_values(drug2, source_cols)
+    v1 = _drug_values(drug1, source_cols, custom_df=custom_df)
+    v2 = _drug_values(drug2, source_cols, custom_df=custom_df)
 
     forward = np.where(is_drug1, v1, v2)   # Drug1_* <- drug1, Drug2_* <- drug2
     reverse = np.where(is_drug1, v2, v1)   # Drug1_* <- drug2, Drug2_* <- drug1
 
     names = load_feature_names()
-    return (pd.DataFrame([forward], columns=names),
-            pd.DataFrame([reverse], columns=names))
+    return (
+        pd.DataFrame([forward], columns=names),
+        pd.DataFrame([reverse], columns=names),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -176,10 +219,14 @@ def get_available_drugs() -> List[str]:
     return sorted(load_features().index.unique().tolist())
 
 
-def predict_synergy(drug1: str, drug2: str) -> float:
+def predict_synergy(
+    drug1: str,
+    drug2: str,
+    custom_df: pd.DataFrame | None = None,
+) -> float:
     """Symmetry-averaged ZIP synergy score for a drug pair."""
     model = load_model()
-    fwd_df, rev_df = build_pair_vectors(drug1, drug2)
+    fwd_df, rev_df = build_pair_vectors(drug1, drug2, custom_df=custom_df)
     forward_pred = float(model.predict(fwd_df)[0])
     reverse_pred = float(model.predict(rev_df)[0])
     return (forward_pred + reverse_pred) / 2.0
