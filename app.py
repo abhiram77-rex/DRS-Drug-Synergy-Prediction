@@ -551,59 +551,68 @@ st.markdown(
 # ==============================================================================
 # 5. INTERACTIVE COMBINATION INPUT BAR & BENCHMARK PRESETS
 # ==============================================================================
- # --- NEW FILE UPLOAD CODE ---
+# --- NEW FILE UPLOAD CODE ---
 st.markdown("### 🔬 Test Custom Drug Signatures")
 st.info("Upload a CSV containing a custom drug name and its 12,328 LINCS L1000 gene expression values.")
 
 st.session_state.setdefault("last_uploaded_key", None)
 st.session_state.setdefault("custom_uploaded_names", set())
+st.session_state.setdefault("custom_drugs_df", pd.DataFrame())
 
 uploaded_file = st.file_uploader("Upload Custom Drug CSV", type=["csv"])
 
 if uploaded_file is not None:
     file_key = f"{uploaded_file.name}:{uploaded_file.size}"
-    
+
     # Only process if we haven't parsed this exact file yet
     if file_key != st.session_state["last_uploaded_key"]:
         try:
             user_df = pd.read_csv(uploaded_file)
             existing_df = pd.read_csv("data/processed/drs_features.csv")
-            
+
             if "DRUG_NAME_LOWER" in user_df.columns:
                 user_df["DRUG_NAME_LOWER"] = user_df["DRUG_NAME_LOWER"].astype(str).str.strip().str.lower()
-                
-                # Check for duplicates
+
+                # Check for duplicates against base catalog and current session custom drugs
                 known_names = set(existing_df["DRUG_NAME_LOWER"].astype(str).str.strip().str.lower())
+                if not st.session_state["custom_drugs_df"].empty:
+                    known_names.update(
+                        st.session_state["custom_drugs_df"]["DRUG_NAME_LOWER"].astype(str).str.strip().str.lower()
+                    )
+
                 new_drugs = user_df[~user_df["DRUG_NAME_LOWER"].isin(known_names)].copy()
-                
+
                 if not new_drugs.empty:
                     try:
                         new_drugs = new_drugs[existing_df.columns]
-                        
-                        # 1. Write to disk so the prediction backend can run inference
-                        new_drugs.to_csv("data/processed/drs_features.csv", mode="a", header=False, index=False)
-                        
-                        # 2. Save names to memory to instantly bypass any backend cache
-                        st.session_state["custom_uploaded_names"].update(new_drugs["DRUG_NAME_LOWER"].tolist())
-                        
-                        load_drug_catalog.clear()
-                        # --- CLEAR BACKEND MEMORY CACHE ---
-                        from src.prediction.predictor import load_features, feature_layout
-                        load_features.cache_clear()
-                        feature_layout.cache_clear()
-                        # ----------------------------------
+
+                        # Store only in session state (resets automatically on page refresh)
+                        current_custom_df = st.session_state["custom_drugs_df"]
+                        if current_custom_df.empty:
+                            updated_custom_df = new_drugs.copy()
+                        else:
+                            updated_custom_df = pd.concat(
+                                [current_custom_df, new_drugs], ignore_index=True
+                            ).drop_duplicates(subset=["DRUG_NAME_LOWER"], keep="last")
+
+                        st.session_state["custom_drugs_df"] = updated_custom_df
+                        st.session_state["custom_uploaded_names"].update(
+                            new_drugs["DRUG_NAME_LOWER"].astype(str).tolist()
+                        )
                         st.session_state["last_uploaded_key"] = file_key
-                        st.session_state["upload_success_msg"] = f"Successfully injected {len(new_drugs)} custom drug(s)!"
+                        st.session_state["upload_success_msg"] = (
+                            f"Successfully loaded {len(new_drugs)} custom drug(s) for this session!"
+                        )
                         st.rerun()
-                        
+
                     except KeyError:
                         st.error("Upload failed: The uploaded CSV is missing required gene columns.")
                 else:
                     st.session_state["last_uploaded_key"] = file_key
-                    st.info("No new drugs found. They are already in the catalog.")
+                    st.info("No new drugs found. They are already available.")
             else:
                 st.error("Uploaded CSV must contain a 'DRUG_NAME_LOWER' column.")
-                
+
         except Exception as e:
             st.error(f"Error processing custom dataset: {e}")
 
