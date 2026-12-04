@@ -534,7 +534,6 @@ def render_clean_html_table(headers: list[str], rows_html: list[str]) -> str:
     </div>
     """
 
-
 # ==============================================================================
 # 3.5. HERO LANDING SCREEN (Sketch DNA Theme)
 # ==============================================================================
@@ -593,38 +592,38 @@ max-width: 55%;
 
 <!-- ROTATED GROUP FOR DNA HELIX -->
 <g transform="rotate(25, 200, 250)">
-    <!-- Sketch DNA Strand 1 (Layered cubic bezier curves for overlapping sine waves) -->
-    <path d="M150,550 C250,500 250,400 150,350 C50,300 50,200 150,150 C250,100 250,0 150,-50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
-    <path d="M148,552 C252,498 248,398 148,352 C48,298 52,198 148,152 C248,98 252,-2 148,-52" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
-    <path d="M152,548 C248,502 252,402 152,348 C52,302 48,202 152,148 C252,102 248,2 152,-48" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+<!-- Sketch DNA Strand 1 (Layered cubic bezier curves for overlapping sine waves) -->
+<path d="M150,550 C250,500 250,400 150,350 C50,300 50,200 150,150 C250,100 250,0 150,-50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
+<path d="M148,552 C252,498 248,398 148,352 C48,298 52,198 148,152 C248,98 252,-2 148,-52" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
+<path d="M152,548 C248,502 252,402 152,348 C52,302 48,202 152,148 C252,102 248,2 152,-48" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
 
-    <!-- Sketch DNA Strand 2 -->
-    <path d="M150,550 C50,500 50,400 150,350 C250,300 250,200 150,150 C50,100 50,0 150,-50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
-    <path d="M148,552 C48,498 52,398 148,352 C252,298 248,198 148,152 C48,98 52,-2 148,-52" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
-    <path d="M152,548 C52,502 48,402 152,348 C248,302 252,202 152,148 C52,102 48,2 152,-48" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+<!-- Sketch DNA Strand 2 -->
+<path d="M150,550 C50,500 50,400 150,350 C250,300 250,200 150,150 C50,100 50,0 150,-50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
+<path d="M148,552 C48,498 52,398 148,352 C252,298 248,198 148,152 C48,98 52,-2 148,-52" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
+<path d="M152,548 C52,502 48,402 152,348 C248,302 252,202 152,148 C52,102 48,2 152,-48" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
 
-    <!-- Hand-drawn DNA Rungs (Base Pairs) -->
-    <g stroke="#001A66" stroke-width="1.2" opacity="0.7">
-        <line x1="75" y1="500" x2="225" y2="500" />
-        <line x1="75" y1="450" x2="225" y2="450" />
-        <line x1="115" y1="375" x2="185" y2="375" />
-        <line x1="115" y1="325" x2="185" y2="325" />
-        <line x1="75" y1="300" x2="225" y2="300" />
-        <line x1="75" y1="250" x2="225" y2="250" />
-        <line x1="75" y1="200" x2="225" y2="200" />
-        <line x1="115" y1="175" x2="185" y2="175" />
-        <line x1="115" y1="125" x2="185" y2="125" />
-        <line x1="75" y1="100" x2="225" y2="100" />
-        <line x1="75" y1="50" x2="225" y2="50" />
-    </g>
-    <!-- Rung offsets for sketch look -->
-    <g stroke="#4A5568" stroke-width="0.5" opacity="0.5">
-        <line x1="73" y1="502" x2="227" y2="502" />
-        <line x1="73" y1="448" x2="227" y2="448" />
-        <line x1="73" y1="248" x2="227" y2="248" />
-        <line x1="73" y1="198" x2="227" y2="198" />
-        <line x1="73" y1="98" x2="227" y2="98" />
-    </g>
+<!-- Hand-drawn DNA Rungs (Base Pairs) -->
+<g stroke="#001A66" stroke-width="1.2" opacity="0.7">
+<line x1="75" y1="500" x2="225" y2="500" />
+<line x1="75" y1="450" x2="225" y2="450" />
+<line x1="115" y1="375" x2="185" y2="375" />
+<line x1="115" y1="325" x2="185" y2="325" />
+<line x1="75" y1="300" x2="225" y2="300" />
+<line x1="75" y1="250" x2="225" y2="250" />
+<line x1="75" y1="200" x2="225" y2="200" />
+<line x1="115" y1="175" x2="185" y2="175" />
+<line x1="115" y1="125" x2="185" y2="125" />
+<line x1="75" y1="100" x2="225" y2="100" />
+<line x1="75" y1="50" x2="225" y2="50" />
+</g>
+<!-- Rung offsets for sketch look -->
+<g stroke="#4A5568" stroke-width="0.5" opacity="0.5">
+<line x1="73" y1="502" x2="227" y2="502" />
+<line x1="73" y1="448" x2="227" y2="448" />
+<line x1="73" y1="248" x2="227" y2="248" />
+<line x1="73" y1="198" x2="227" y2="198" />
+<line x1="73" y1="98" x2="227" y2="98" />
+</g>
 </g>
 
 <!-- Sketchy Molecular Nodes (Overlaying / Interacting with DNA) -->
