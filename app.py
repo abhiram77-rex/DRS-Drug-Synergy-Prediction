@@ -541,7 +541,7 @@ def render_clean_html_table(headers: list[str], rows_html: list[str]) -> str:
 st.session_state.setdefault("entered_app", False)
 
 if not st.session_state["entered_app"]:
-# Render the Crisp White Hero Card
+    # Render the Crisp White Hero Card with Sketch SVG
     st.markdown("""
 <style>
 .block-container { max-width: 1100px !important; padding-top: 4rem !important; }
@@ -557,7 +557,7 @@ margin-bottom: 2rem;
 }
 .hero-badge {
 background-color: #001A66;
-color: #FFFFFF;
+color: #FFFFFF !important;
 font-size: 0.75rem;
 font-weight: 700;
 padding: 6px 14px;
@@ -578,72 +578,92 @@ letter-spacing: -0.02em;
 font-size: 1.15rem;
 color: #4A5568;
 line-height: 1.6;
-margin-bottom: 2.5rem;
-max-width: 85%;
+margin-bottom: 2rem;
+max-width: 55%;
 }
-.hero-stats {
-display: flex;
-gap: 3.5rem;
-border-top: 1px solid #E2E8F0;
-border-bottom: 1px solid #E2E8F0;
-padding: 1.5rem 0;
-}
-.stat-box .stat-val { font-size: 1.5rem; font-weight: 800; color: #0033CC; }
-.stat-box .stat-lbl { font-size: 0.8rem; color: #718096; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-top: 0.2rem;}
 </style>
 
 <div class="hero-card">
-<svg width="400" height="500" viewBox="0 0 400 500" style="position: absolute; right: -30px; top: -30px; opacity: 0.15; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
-<path d="M100 100 L250 150 L350 50 L300 250 L450 300 L250 400 L150 250 Z" fill="none" stroke="#0033CC" stroke-width="2"/>
-<circle cx="100" cy="100" r="8" fill="#001A66"/>
-<circle cx="250" cy="150" r="12" fill="#0033CC"/>
-<circle cx="350" cy="50" r="6" fill="#001A66"/>
-<circle cx="300" cy="250" r="10" fill="#0033CC"/>
-<circle cx="450" cy="300" r="8" fill="#001A66"/>
-<circle cx="250" cy="400" r="14" fill="#0033CC"/>
-<circle cx="150" cy="250" r="9" fill="#001A66"/>
-<path d="M250 150 L300 250 L150 250 Z" fill="none" stroke="#001A66" stroke-width="1" opacity="0.5"/>
-<path d="M300 250 L250 400 M350 50 L450 300" fill="none" stroke="#0033CC" stroke-width="1" stroke-dasharray="4 4"/>
-<polygon points="150,50 170,60 170,80 150,90 130,80 130,60" fill="none" stroke="#001A66" stroke-width="2"/>
-<polygon points="350,350 370,360 370,380 350,390 330,380 330,360" fill="none" stroke="#0033CC" stroke-width="2"/>
+<!-- Sketchy SVG: DNA & Molecular Network -->
+<svg width="450" height="500" viewBox="0 0 450 500" style="position: absolute; right: -20px; top: -30px; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
+<!-- Blueprint Construction Lines -->
+<line x1="50" y1="0" x2="350" y2="500" stroke="#CBD5E1" stroke-width="0.5" stroke-dasharray="4 4" />
+<line x1="0" y1="250" x2="450" y2="150" stroke="#CBD5E1" stroke-width="0.5" stroke-dasharray="2 2" />
+<circle cx="200" cy="250" r="180" fill="none" stroke="#E2E8F0" stroke-width="0.5" />
+
+<!-- Sketch DNA Strand 1 (Layered strokes for pencil effect) -->
+<path d="M 50 450 Q 200 250 150 100 T 350 -50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
+<path d="M 48 452 Q 198 248 152 98 T 348 -48" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
+<path d="M 52 448 Q 202 252 148 102 T 352 -52" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+
+<!-- Sketch DNA Strand 2 -->
+<path d="M 250 450 Q 100 250 250 100 T 150 -50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
+<path d="M 248 452 Q 98 248 252 98 T 148 -48" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
+<path d="M 252 448 Q 102 252 248 102 T 152 -52" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+
+<!-- Hand-drawn DNA Rungs -->
+<line x1="85" y1="400" x2="215" y2="400" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
+<line x1="85" y1="398" x2="215" y2="398" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+<line x1="125" y1="350" x2="175" y2="350" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
+<line x1="125" y1="348" x2="175" y2="348" stroke="#0033CC" stroke-width="0.5" opacity="0.5"/>
+<line x1="125" y1="250" x2="175" y2="250" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
+<line x1="123" y1="252" x2="177" y2="252" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+<line x1="85" y1="200" x2="215" y2="200" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
+<line x1="87" y1="202" x2="213" y2="202" stroke="#0033CC" stroke-width="0.5" opacity="0.5"/>
+<line x1="125" y1="150" x2="175" y2="150" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
+<line x1="200" y1="50" x2="300" y2="50" stroke="#001A66" stroke-width="1.5" opacity="0.7"/>
+<line x1="200" y1="48" x2="300" y2="48" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
+
+<!-- Sketchy Molecular Nodes -->
+<!-- Node 1 -->
+<circle cx="350" cy="200" r="18" fill="none" stroke="#001A66" stroke-width="1.5" />
+<circle cx="350" cy="200" r="16" fill="none" stroke="#4A5568" stroke-width="0.5" />
+<circle cx="350" cy="200" r="6" fill="#0033CC" />
+
+<!-- Node 2 -->
+<circle cx="280" cy="320" r="24" fill="none" stroke="#001A66" stroke-width="1.5" />
+<circle cx="280" cy="320" r="26" fill="none" stroke="#0033CC" stroke-width="0.5" opacity="0.6"/>
+<path d="M 265 310 L 295 330 M 265 330 L 295 310" stroke="#001A66" stroke-width="0.5"/>
+
+<!-- Node 3 (Hexagon) -->
+<polygon points="380,100 410,115 410,145 380,160 350,145 350,115" fill="none" stroke="#001A66" stroke-width="1.5"/>
+<polygon points="378,98 412,115 412,147 378,162 348,147 348,115" fill="none" stroke="#4A5568" stroke-width="0.5"/>
+
+<!-- Node 4 -->
+<circle cx="400" cy="280" r="12" fill="none" stroke="#001A66" stroke-width="1.5" />
+<circle cx="400" cy="280" r="4" fill="#4A5568" />
+
+<!-- Connecting Network Lines -->
+<line x1="350" y1="200" x2="280" y2="320" stroke="#001A66" stroke-width="1" />
+<line x1="348" y1="202" x2="278" y2="322" stroke="#4A5568" stroke-width="0.5" />
+<line x1="350" y1="200" x2="380" y2="160" stroke="#001A66" stroke-width="1" />
+<line x1="350" y1="200" x2="400" y2="280" stroke="#001A66" stroke-width="1" />
+<line x1="352" y1="200" x2="402" y2="280" stroke="#0033CC" stroke-width="0.5" />
+
+<!-- Floating Details -->
+<circle cx="420" cy="200" r="2" fill="#001A66"/>
+<circle cx="280" cy="150" r="2" fill="#0033CC"/>
+<circle cx="320" cy="400" r="3" fill="#4A5568"/>
+<circle cx="200" cy="350" r="2" fill="#001A66"/>
 </svg>
 
-<div style="position: relative; z-index: 1; max-width: 70%;">
+<div style="position: relative; z-index: 1; max-width: 65%;">
 <div class="hero-badge">COMPUTATIONAL ONCOLOGY · EXPLAINABLE AI PLATFORM</div>
 <h1 class="hero-title">Drug Synergy<br>Prediction (DRS)</h1>
 <p class="hero-subtitle">Predicting combinatorial anticancer drug synergy. Leverage LINCS L1000 gene expression and SHAP pathway attribution to discover optimal therapy combinations with explainable AI.</p>
-
-<div class="hero-stats">
-<div class="stat-box">
-<div class="stat-val">12,328</div>
-<div class="stat-lbl">LINCS Genes</div>
-</div>
-<div class="stat-box">
-<div class="stat-val">Symmetry-Averaged</div>
-<div class="stat-lbl">ZIP Scoring</div>
-</div>
-<div class="stat-box">
-<div class="stat-val">Gene-to-Pathway</div>
-<div class="stat-lbl">SHAP Attribution</div>
-</div>
-</div>
 </div>
 </div>
 """, unsafe_allow_html=True)
     
-    # Action Buttons (Rendered securely in Streamlit to trigger the state change)
-    btn_col1, btn_col2, _ = st.columns([1, 1.25, 2.5])
+    # Action Button (Single Prominent Button)
+    btn_col1, _ = st.columns([1.1, 4])
     with btn_col1:
-        if st.button("Enter Platform ↗", type="primary", use_container_width=True):
+        if st.button("Enter Platform", type="primary", use_container_width=True):
             st.session_state["entered_app"] = True
             st.rerun()
-    with btn_col2:
-        if st.button("Explore Methodology", type="secondary", use_container_width=True):
-            st.info("Methodology: XGBoost model trained on GDSC/DrugComb using 12,328 LINCS features, yielding Symmetry-Averaged ZIP scores.", icon="🔬")
 
     # Halt script execution here so the rest of the app doesn't load yet
     st.stop()
-
 
 # ==============================================================================
 # 4. HOME OVERVIEW SECTION
