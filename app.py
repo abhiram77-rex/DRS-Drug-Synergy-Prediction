@@ -535,12 +535,12 @@ def render_clean_html_table(headers: list[str], rows_html: list[str]) -> str:
     """
 
 # ==============================================================================
-# 3.5. HERO LANDING SCREEN (Sketch DNA Theme)
+# 3.5. HERO LANDING SCREEN (Dark Neon Blue Theme)
 # ==============================================================================
 st.session_state.setdefault("entered_app", False)
 
 if not st.session_state["entered_app"]:
-    # Render the Crisp White Hero Card with Sketch SVG
+    # Render the Crisp White Hero Card
     st.markdown("""
 <style>
 .block-container { max-width: 1100px !important; padding-top: 4rem !important; }
@@ -577,92 +577,28 @@ letter-spacing: -0.02em;
 font-size: 1.15rem;
 color: #4A5568;
 line-height: 1.6;
-margin-bottom: 2rem;
-max-width: 55%;
+margin-bottom: 1rem;
+max-width: 85%;
 }
 </style>
 
 <div class="hero-card">
-<!-- Sketchy SVG: DNA Double Helix & Molecular Network -->
-<svg width="450" height="500" viewBox="0 0 450 500" style="position: absolute; right: -20px; top: -30px; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
-<!-- Blueprint Construction Lines -->
-<line x1="50" y1="0" x2="350" y2="500" stroke="#CBD5E1" stroke-width="0.5" stroke-dasharray="4 4" />
-<line x1="0" y1="250" x2="450" y2="150" stroke="#CBD5E1" stroke-width="0.5" stroke-dasharray="2 2" />
-<circle cx="200" cy="250" r="180" fill="none" stroke="#E2E8F0" stroke-width="0.5" />
-
-<!-- ROTATED GROUP FOR DNA HELIX -->
-<g transform="rotate(25, 200, 250)">
-<!-- Sketch DNA Strand 1 (Layered cubic bezier curves for overlapping sine waves) -->
-<path d="M150,550 C250,500 250,400 150,350 C50,300 50,200 150,150 C250,100 250,0 150,-50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
-<path d="M148,552 C252,498 248,398 148,352 C48,298 52,198 148,152 C248,98 252,-2 148,-52" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
-<path d="M152,548 C248,502 252,402 152,348 C52,302 48,202 152,148 C252,102 248,2 152,-48" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
-
-<!-- Sketch DNA Strand 2 -->
-<path d="M150,550 C50,500 50,400 150,350 C250,300 250,200 150,150 C50,100 50,0 150,-50" fill="none" stroke="#001A66" stroke-width="1.5" opacity="0.8"/>
-<path d="M148,552 C48,498 52,398 148,352 C252,298 248,198 148,152 C48,98 52,-2 148,-52" fill="none" stroke="#0033CC" stroke-width="0.75" opacity="0.6"/>
-<path d="M152,548 C52,502 48,402 152,348 C248,302 252,202 152,148 C52,102 48,2 152,-48" fill="none" stroke="#4A5568" stroke-width="0.5" opacity="0.5"/>
-
-<!-- Hand-drawn DNA Rungs (Base Pairs) -->
-<g stroke="#001A66" stroke-width="1.2" opacity="0.7">
-<line x1="75" y1="500" x2="225" y2="500" />
-<line x1="75" y1="450" x2="225" y2="450" />
-<line x1="115" y1="375" x2="185" y2="375" />
-<line x1="115" y1="325" x2="185" y2="325" />
-<line x1="75" y1="300" x2="225" y2="300" />
-<line x1="75" y1="250" x2="225" y2="250" />
-<line x1="75" y1="200" x2="225" y2="200" />
-<line x1="115" y1="175" x2="185" y2="175" />
-<line x1="115" y1="125" x2="185" y2="125" />
-<line x1="75" y1="100" x2="225" y2="100" />
-<line x1="75" y1="50" x2="225" y2="50" />
-</g>
-<!-- Rung offsets for sketch look -->
-<g stroke="#4A5568" stroke-width="0.5" opacity="0.5">
-<line x1="73" y1="502" x2="227" y2="502" />
-<line x1="73" y1="448" x2="227" y2="448" />
-<line x1="73" y1="248" x2="227" y2="248" />
-<line x1="73" y1="198" x2="227" y2="198" />
-<line x1="73" y1="98" x2="227" y2="98" />
-</g>
-</g>
-
-<!-- Sketchy Molecular Nodes (Overlaying / Interacting with DNA) -->
-<!-- Node 1 -->
-<circle cx="340" cy="180" r="18" fill="none" stroke="#001A66" stroke-width="1.5" />
-<circle cx="340" cy="180" r="16" fill="none" stroke="#4A5568" stroke-width="0.5" />
-<circle cx="340" cy="180" r="5" fill="#0033CC" />
-
-<!-- Node 2 -->
-<circle cx="280" cy="340" r="22" fill="none" stroke="#001A66" stroke-width="1.5" />
-<circle cx="280" cy="340" r="24" fill="none" stroke="#0033CC" stroke-width="0.5" opacity="0.6"/>
-<path d="M 268 332 L 292 348 M 268 348 L 292 332" stroke="#001A66" stroke-width="0.5"/>
-
-<!-- Node 3 (Hexagon) -->
-<polygon points="380,80 410,95 410,125 380,140 350,125 350,95" fill="none" stroke="#001A66" stroke-width="1.5"/>
-<polygon points="378,78 412,95 412,127 378,142 348,127 348,95" fill="none" stroke="#4A5568" stroke-width="0.5"/>
-<circle cx="380" cy="110" r="4" fill="#001A66"/>
-
-<!-- Node 4 -->
-<circle cx="410" cy="270" r="14" fill="none" stroke="#001A66" stroke-width="1.5" />
-<circle cx="410" cy="270" r="4" fill="#4A5568" />
-
-<!-- Connecting Network Lines -->
-<line x1="340" y1="180" x2="280" y2="340" stroke="#001A66" stroke-width="1" />
-<line x1="338" y1="182" x2="278" y2="342" stroke="#4A5568" stroke-width="0.5" />
-<line x1="340" y1="180" x2="380" y2="140" stroke="#001A66" stroke-width="1" />
-<line x1="340" y1="180" x2="410" y2="270" stroke="#001A66" stroke-width="1" />
-<line x1="342" y1="180" x2="412" y2="270" stroke="#0033CC" stroke-width="0.5" />
-<line x1="280" y1="340" x2="380" y2="420" stroke="#001A66" stroke-width="1" />
-<circle cx="380" cy="420" r="6" fill="none" stroke="#001A66" stroke-width="1.5" />
-
-<!-- Floating Details -->
-<circle cx="430" cy="180" r="2" fill="#001A66"/>
-<circle cx="250" cy="120" r="3" fill="#0033CC"/>
-<circle cx="330" cy="450" r="3" fill="#4A5568"/>
-<circle cx="160" cy="380" r="2" fill="#001A66"/>
+<svg width="400" height="500" viewBox="0 0 400 500" style="position: absolute; right: -30px; top: -30px; opacity: 0.15; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
+<path d="M100 100 L250 150 L350 50 L300 250 L450 300 L250 400 L150 250 Z" fill="none" stroke="#0033CC" stroke-width="2"/>
+<circle cx="100" cy="100" r="8" fill="#001A66"/>
+<circle cx="250" cy="150" r="12" fill="#0033CC"/>
+<circle cx="350" cy="50" r="6" fill="#001A66"/>
+<circle cx="300" cy="250" r="10" fill="#0033CC"/>
+<circle cx="450" cy="300" r="8" fill="#001A66"/>
+<circle cx="250" cy="400" r="14" fill="#0033CC"/>
+<circle cx="150" cy="250" r="9" fill="#001A66"/>
+<path d="M250 150 L300 250 L150 250 Z" fill="none" stroke="#001A66" stroke-width="1" opacity="0.5"/>
+<path d="M300 250 L250 400 M350 50 L450 300" fill="none" stroke="#0033CC" stroke-width="1" stroke-dasharray="4 4"/>
+<polygon points="150,50 170,60 170,80 150,90 130,80 130,60" fill="none" stroke="#001A66" stroke-width="2"/>
+<polygon points="350,350 370,360 370,380 350,390 330,380 330,360" fill="none" stroke="#0033CC" stroke-width="2"/>
 </svg>
 
-<div style="position: relative; z-index: 1; max-width: 65%;">
+<div style="position: relative; z-index: 1; max-width: 70%;">
 <div class="hero-badge">COMPUTATIONAL ONCOLOGY · EXPLAINABLE AI PLATFORM</div>
 <h1 class="hero-title">Drug Synergy<br>Prediction (DRS)</h1>
 <p class="hero-subtitle">Predicting combinatorial anticancer drug synergy. Leverage LINCS L1000 gene expression and SHAP pathway attribution to discover optimal therapy combinations with explainable AI.</p>
@@ -670,10 +606,10 @@ max-width: 55%;
 </div>
 """, unsafe_allow_html=True)
     
-    # Action Button (Single Prominent Button)
-    btn_col1, _ = st.columns([1.1, 4])
+    # Action Buttons (Rendered securely in Streamlit to trigger the state change)
+    btn_col1, _ = st.columns([1, 3.5])
     with btn_col1:
-        if st.button("Enter Platform", type="primary", use_container_width=True):
+        if st.button("Enter Platform ↗", type="primary", use_container_width=True):
             st.session_state["entered_app"] = True
             st.rerun()
 
