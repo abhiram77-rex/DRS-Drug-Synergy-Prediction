@@ -580,6 +580,13 @@ line-height: 1.6;
 margin-bottom: 1rem;
 max-width: 85%;
 }
+.hero-group {
+font-size: 0.85rem;
+font-weight: 700;
+letter-spacing: 0.1em;
+color: #0033CC !important;
+margin-top: 0.5rem;
+}
 </style>
 
 <div class="hero-card">
